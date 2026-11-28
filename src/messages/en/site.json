@@ -51,7 +51,6 @@
   },
   "how": {
     "title": "Guess. Find out. Keep the card.",
-    "step": "Step {stepNumber}",
     "items": {
       "step1": {
         "title": "Guess first",
@@ -65,7 +64,7 @@
       },
       "step3": {
         "title": "Keep the card",
-        "body": "Get every answer right to earn a Coffee Card. Earn every lesson card in a module to receive its Module Reward. Every completed lesson helps your tree grow.",
+        "body": "Get every answer right to earn a Coffee Card. Earn every lesson card in a module to receive its Module Reward.",
         "alt": "Coffee Card collection"
       }
     }
@@ -132,7 +131,7 @@
   },
   "roasty": {
     "title": "Meet Roasty.\nHe’ll walk you bean to cup.",
-    "body": "Roasty is a coffee bean with a beanie. He cheers right answers, winces at wrong ones and dozes off when you leave him alone. Together, you explore beans, processing, roasting, grinding and brewing.",
+    "body": "Roasty is a coffee bean with a beanie. He cheers right answers, winces at wrong ones and dozes off when you leave him alone.",
     "tapMoment": "Tap a moment",
     "playMoment": "Show another Roasty moment",
     "lines": {
@@ -232,7 +231,7 @@
     "pitch": {
       "lessons": {
         "title": "{lessons} short lessons",
-        "body": "Learn about coffee from beans to brewing in short lessons."
+        "body": "Learn about coffee from beans to brewing."
       },
       "cards": {
         "title": "{cards} cards to keep",

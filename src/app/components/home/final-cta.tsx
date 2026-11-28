@@ -18,7 +18,7 @@ export async function FinalCta() {
           <h2 className="ff-display m-0 text-[clamp(32px,4.4vw,56px)] leading-[1.02] font-normal tracking-tight text-balance">
             {translate('title')}
           </h2>
-          <p className="ff-ui mx-auto mt-4.5 mb-0 max-w-[44ch] text-base leading-[1.6] text-ink-mute">
+          <p className="ff-ui mx-auto mt-4.5 mb-0 max-w-[44ch] text-base leading-[1.6] text-balance text-ink-mute">
             {translate('body')}
           </p>
         </div>

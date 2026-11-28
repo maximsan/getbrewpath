@@ -132,19 +132,6 @@ export const CheckIcon = icon(
   '0 0 18 18',
 );
 
-export const ShareIcon = icon(
-  <>
-    <path
-      d="M10 13V3M10 3L6.5 6.5M10 3l3.5 3.5"
-      {...line}
-      strokeWidth={1.7}
-      strokeLinejoin="round"
-    />
-    <path d="M5 11v4a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-4" {...line} strokeWidth={1.7} />
-  </>,
-  '0 0 20 20',
-);
-
 export const DownloadIcon = icon(
   <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" {...line} strokeLinejoin="round" />,
   '0 0 16 16',

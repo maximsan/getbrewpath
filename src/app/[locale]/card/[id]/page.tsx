@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ComponentType, ReactNode } from 'react';
 
 import { RewardCard } from '@components/brewpath/reward-card/reward-card';
-import { CardsIcon, LeafIcon, RouteIcon, ShareIcon } from '@components/icons/icons';
+import { CardsIcon, LeafIcon, RouteIcon } from '@components/icons/icons';
 import { LinkButton } from '@components/link-button/link-button';
 import { monoNoteClass } from '@components/section/section';
 import { cardRouteParams, courseCounts, findCard, getCourse } from '@domains/course/course';
@@ -79,10 +79,6 @@ export default async function CardPage({ params }: CardPageProps) {
 
   return (
     <section className="page-width px-6 pt-[clamp(32px,5vw,64px)]">
-      <div className="ff-mono mb-7 flex items-center gap-2.5 text-[11px] tracking-[.16em] text-ink-mute uppercase">
-        <ShareIcon size={16} className="flex-none" />
-        {translate('shared')}
-      </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-10">
         <div
           data-mood="dark-roast"
@@ -114,7 +110,7 @@ export default async function CardPage({ params }: CardPageProps) {
 
       <div className="mt-[clamp(56px,8vw,96px)] grid gap-8 tablet:grid-cols-3">
         {PITCH.map(({ key, Icon }) => (
-          <div key={key} className="flex flex-col gap-3 border-t border-rule pt-5.5">
+          <div key={key} className="flex flex-col gap-3">
             <span className="inline-flex text-accent">
               <Icon />
             </span>
@@ -124,7 +120,7 @@ export default async function CardPage({ params }: CardPageProps) {
                 cards: counts.cards,
               })}
             </h2>
-            <p className="ff-ui m-0 text-sm leading-[1.55] text-ink-mute">
+            <p className="ff-ui m-0 text-sm leading-[1.55] text-pretty text-ink-mute">
               {translate(`pitch.${key}.body`)}
             </p>
           </div>
