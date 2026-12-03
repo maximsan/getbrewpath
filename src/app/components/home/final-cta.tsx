@@ -22,7 +22,7 @@ export async function FinalCta() {
             {translate('body')}
           </p>
         </div>
-        <AppDownloadLink tone="accent" size="hero" className="relative">
+        <AppDownloadLink tone="accent" size="hero" hideBeforeLaunch className="relative">
           {translate('download')}
         </AppDownloadLink>
       </div>
