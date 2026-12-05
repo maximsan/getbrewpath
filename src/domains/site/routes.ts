@@ -12,8 +12,8 @@ export type PageName = keyof typeof PAGE_ROUTES;
 export const cardPath = (cardId: string) => `/card/${cardId}`;
 
 /**
- * The page a browser shows before launch, when the app is not installed. With
- * a card id, the page also links back to that Coffee Card.
+ * The fallback page a browser shows before launch when a card link does not
+ * open the app. A card id adds a link back to that Coffee Card.
  */
 export const comingSoonPath = (cardId?: string) =>
   cardId ? `/coming-soon/${cardId}` : '/coming-soon';

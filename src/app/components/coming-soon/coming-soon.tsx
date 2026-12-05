@@ -29,7 +29,7 @@ interface ComingSoonProps {
   cardId?: string;
 }
 
-/** The page a browser shows before launch when the app is not installed. */
+/** The fallback page before launch when a card link does not open the app. */
 export async function ComingSoon({ cardId }: ComingSoonProps) {
   const translate = await getTranslations('availability');
 
