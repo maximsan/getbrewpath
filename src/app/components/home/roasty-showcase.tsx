@@ -66,7 +66,16 @@ export function RoastyShowcase() {
         </p>
       </div>
       <div data-reveal className="order-1">
-        <h2 className={sectionTitleClass}>{translate('title')}</h2>
+        {/* Each line is its own block, so `text-balance` balances each line, not the heading as a whole. */}
+        <h2 className={sectionTitleClass}>
+          {translate('title')
+            .split('\n')
+            .map((line, index) => (
+              <span key={index} className="block">
+                {line}
+              </span>
+            ))}
+        </h2>
         <p className="ff-ui mt-4.5 mb-0 max-w-[46ch] text-base leading-[1.6] text-pretty text-ink-mute">
           {translate('body')}
         </p>
