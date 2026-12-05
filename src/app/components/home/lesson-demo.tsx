@@ -51,12 +51,13 @@ export function LessonDemo({ reward }: LessonDemoProps) {
   const [moreToRead, setMoreToRead] = useState(false);
   const scrollHintId = useId();
   const resultCountId = useId();
+  const demoScreen = useRef<HTMLDivElement>(null);
   const celebrationButton = useRef<HTMLButtonElement>(null);
   const [focusResult, setFocusResult] = useState(false);
 
   const celebrating = step === CELEBRATION_STEP;
   const showingResult = step === RESULT_STEP;
-  const showReward = () => {
+  const showResult = () => {
     setFocusResult(true);
     setStep(RESULT_STEP);
   };
@@ -68,7 +69,7 @@ export function LessonDemo({ reward }: LessonDemoProps) {
 
     celebrationButton.current?.focus();
     const timer = window.setTimeout(() => {
-      setFocusResult(document.activeElement === celebrationButton.current);
+      setFocusResult(demoScreen.current?.contains(document.activeElement) ?? false);
       setStep(RESULT_STEP);
     }, COMPLETION_HOLD_MS);
 
@@ -183,7 +184,11 @@ export function LessonDemo({ reward }: LessonDemoProps) {
               </div>
               {/* The app is drawn at its real size, then shrunk to the screen's width. */}
               <ScaledFrame className="absolute inset-0">
-                <div key={run} className="relative h-demo-app-height w-demo-app overflow-hidden">
+                <div
+                  key={run}
+                  ref={demoScreen}
+                  className="relative h-demo-app-height w-demo-app overflow-hidden"
+                >
                   {readingCard ? (
                     <button
                       ref={focusOnMount}
@@ -246,7 +251,7 @@ export function LessonDemo({ reward }: LessonDemoProps) {
                       <button
                         ref={celebrationButton}
                         type="button"
-                        onClick={showReward}
+                        onClick={showResult}
                         aria-label={translate('continueToResult')}
                         className="flex min-h-0 flex-1 cursor-pointer flex-col items-center justify-center gap-6 bg-transparent px-6 text-ink"
                       >

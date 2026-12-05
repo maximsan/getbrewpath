@@ -217,9 +217,12 @@ for (const perfect of [true, false]) {
     await expect(demo.getByRole('heading', { name: site.demo.card0.prompt })).toBeFocused();
     await finish(perfect ? site.demo.card0.choices.c1 : site.demo.card0.choices.c2);
     await expect(celebration).toBeFocused();
-    const lessonLink = page.getByRole('link', { name: site.hero.tryFirst, exact: true });
+    const focusedControl = perfect
+      ? demo.getByRole('button', { name: site.demo.restart, exact: true })
+      : page.getByRole('link', { name: site.hero.tryFirst, exact: true });
 
-    await lessonLink.focus();
+    await focusedControl.focus();
+    await expect(focusedControl).toBeFocused();
     await page.clock.runFor(2999);
     await expect(celebration).toBeVisible();
     await page.clock.runFor(1);
@@ -229,7 +232,7 @@ for (const perfect of [true, false]) {
         exact: true,
       }),
     ).toBeVisible();
-    await expect(lessonLink).toBeFocused();
+    await expect(perfect ? title : focusedControl).toBeFocused();
     await demo.getByRole('button', { name: site.demo.again, exact: true }).click();
     await expect(demo.getByRole('heading', { name: site.demo.card0.prompt })).toBeFocused();
     await expect(next).toBeDisabled();
