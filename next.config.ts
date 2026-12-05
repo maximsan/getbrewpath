@@ -20,8 +20,8 @@ const { defaultLocale, locales } = routing;
  * - files with an extension, such as `/robots.txt`;
  * - Next.js's own files under `/_next`;
  * - every language prefix, in lower case only. Next.js keeps rewriting a
- *   rewritten address, so `/en` would become `/en/en`. On Cloudflare, `/EN`
- *   matches neither the redirect below nor a page, and fails with an error 500.
+ *   rewritten address, so `/en` would become `/en/en`. An uppercase prefix
+ *   falls through to the site’s not-found page.
  */
 const defaultLocaleAddress = `/:path((?!(?-i:${locales.join('|')})(?:/|$))(?!_next(?:/|$))[^.]*)`;
 
@@ -60,7 +60,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...appLinksHostRedirects,
-      { source: `/${defaultLocale}/:path*`, destination: '/:path*', permanent: false },
+      {
+        source: `/:locale((?-i:${defaultLocale}))/:path*`,
+        destination: '/:path*',
+        permanent: false,
+      },
     ];
   },
   async rewrites() {
