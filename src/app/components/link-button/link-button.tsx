@@ -48,9 +48,8 @@ interface AppDownloadLinkProps extends Omit<LinkButtonProps, 'href'> {
 }
 
 /**
- * The App Store download button. Before launch (`APP_STORE_LIVE` is false) it
- * shows a "Coming soon" label instead, in the same size, and ignores `tone`
- * and `children`.
+ * The App Store download button. Before launch it shows a same-sized
+ * "Coming soon" label unless `hideBeforeLaunch` is set.
  */
 export function AppDownloadLink({
   children,

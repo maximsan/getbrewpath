@@ -1,5 +1,6 @@
 import courseFile from '@content/en/course.json' with { type: 'json' };
 import { courseSchema } from '@domains/course/build-course';
+import { DEMO_REWARD_CARD_ID, findCard } from '@domains/course/course';
 import site from '@messages/en/site.json' with { type: 'json' };
 import lesson from '@messages/en/lesson.json' with { type: 'json' };
 import reward from '@messages/en/reward.json' with { type: 'json' };
@@ -11,11 +12,10 @@ import { NAV_SECTIONS } from '../src/app/components/site-header/nav-items';
 import { expect, test } from './fixtures';
 import { openPath } from './helpers';
 
-/** The Coffee Card the lesson demo awards: lesson one's, the course's first card. */
-const demoReward = courseSchema.parse(courseFile).cards[0]?.reward;
+const demoReward = findCard(courseSchema.parse(courseFile), DEMO_REWARD_CARD_ID)?.reward;
 
 if (!demoReward) {
-  throw new Error('The course has no cards');
+  throw new Error(`The course is missing demo Coffee Card ${DEMO_REWARD_CARD_ID}`);
 }
 
 const DEMO_CARD_COUNT = 3;
