@@ -17,7 +17,7 @@
   },
   "hero": {
     "title": "Learn coffee.\nGrow a tree.",
-    "body": "Learn about beans, roasting, grinding and brewing in short lessons. Each completed lesson helps your tree grow. A perfect score earns a collectible Coffee Card.",
+    "body": "Short lessons in the craft of coffee, from beans to brew. Every lesson you finish helps your tree grow. A perfect score earns a Coffee Card.",
     "download": "Download on the App Store",
     "tryFirst": "Try a lesson first",
     "note": "Free to start. Foundations unlocks the rest, in the app.",
@@ -54,12 +54,12 @@
     "items": {
       "step1": {
         "title": "Guess first",
-        "body": "Each lesson starts with a question. Make a guess, then find out why the answer is right.",
+        "body": "Every lesson opens with a question. Take a guess before you see the answer. Finding out why makes the answer stick.",
         "alt": "First guess card"
       },
       "step2": {
         "title": "Find out, in three minutes",
-        "body": "Learn one idea at a time. Complete sentences, put steps in order and match flavours to their causes.",
+        "body": "Short cards, one idea each. Complete a sentence, put steps in order, or match a taste to its cause.",
         "alt": "Complete the sentence card"
       },
       "step3": {
@@ -79,7 +79,7 @@
       },
       "dictionary": {
         "title": "A dictionary that shows its sources",
-        "body": "Read clear definitions with sources and related terms. Answer a quick question to check what you remember.",
+        "body": "Each term comes with a plain-language definition, sources and related terms. A quick question helps you check what you remember.",
         "alt": "Dictionary term screen"
       }
     }
@@ -93,8 +93,8 @@
     "continueToResult": "Lesson complete. Show result",
     "scrollHint": "Scroll to read the full card",
     "scoreOnly": "{correctAnswers} of {total} correct.",
-    "title": "Try a coffee lesson",
-    "body": "Try three questions based on the app’s first lesson, “What coffee actually is”. Pick an answer, read the explanation and tap Continue.",
+    "title": "Try lesson one",
+    "body": "Try three questions based on “What coffee actually is”, the first lesson in the app. Pick an answer, read the explanation and tap Continue.",
     "scorePerfect": "{correctAnswers} of {total}. That card is yours.",
     "scorePartial": "{correctAnswers} of {total}. Get every answer right to earn the card.",
     "scoreBodyPerfect": "In the app, a perfect lesson keeps the card for good.",
@@ -112,7 +112,7 @@
         "c3": "Five",
         "c4": "Four"
       },
-      "explain": "Most coffee cherries contain two seeds with flat sides pressed together. Sometimes only one seed grows, forming a rounder “peaberry”."
+      "explain": "Most coffee cherries have two seeds pressed flat against each other. When only one seed grows, it stays rounder. That seed is called a peaberry."
     },
     "card1": {
       "statement": "Arabica and robusta are two roasts of the same bean",
@@ -126,12 +126,12 @@
         "c3": "Both equally",
         "c4": "Neither"
       },
-      "explain": "Arabica prefers cool conditions, often at 1,200 m and above. Slower ripening allows more sugar to develop."
+      "explain": "Arabica grows well in cooler conditions, often at higher elevations. The cooler air slows ripening, giving sugars more time to develop."
     }
   },
   "roasty": {
     "title": "Meet Roasty.\nHe’ll walk you bean to cup.",
-    "body": "Roasty is a coffee bean with a beanie. He cheers right answers, winces at wrong ones and dozes off when you leave him alone.",
+    "body": "A coffee bean with a beanie and strong opinions. He cheers a right answer, winces at a wrong one, and dozes off if you leave him too long.",
     "tapMoment": "Tap a moment",
     "playMoment": "Show another Roasty moment",
     "lines": {
@@ -139,7 +139,7 @@
       "correct": "Yes! That’s the one.",
       "wrong": "Hm. Close, but no.",
       "lesson": "Lesson finished!",
-      "module": "From beans to brew.",
+      "module": "Beans to brew — the whole thing.",
       "sleep": "Zzz… wake me for coffee."
     },
     "chips": {
@@ -184,15 +184,15 @@
       },
       "q2": {
         "q": "Do I need any equipment?",
-        "a": "You can learn without special equipment. Optional brewing challenges use the equipment you already have."
+        "a": "No. The lessons explain what happens to coffee. The optional brew challenges use whatever is already in your kitchen."
       },
       "q3": {
         "q": "Is there an Android version?",
-        "a": "BrewPath is designed for iPhone. An Android version is planned."
+        "a": "Not yet. BrewPath is iPhone-only for now. An Android version is planned."
       },
       "q4": {
         "q": "Does it work offline?",
-        "a": "Yes. Lessons and dictionary entries are stored on your phone. You can keep learning without an internet connection."
+        "a": "Yes. Your lessons, dictionary and progress are stored on your phone. You can keep learning on a plane or with bad café Wi-Fi."
       },
       "q5": {
         "q": "What exactly is a Coffee Card?",
@@ -226,12 +226,12 @@
     "open": "Open BrewPath",
     "comingSoon": "Coming soon to iPhone",
     "availableOnIPhone": "Available on iPhone",
-    "curious": "Want to learn more?\n<link>Explore BrewPath</link>",
+    "curious": "Curious what the whole thing is?\n<link>See BrewPath</link>",
     "count": "{cards} cards, {moduleRewards} of them Module Rewards",
     "pitch": {
       "lessons": {
         "title": "{lessons} short lessons",
-        "body": "Learn about coffee from beans to brewing."
+        "body": "From beans to brew, one idea per card."
       },
       "cards": {
         "title": "{cards} cards to keep",
@@ -1040,9 +1040,9 @@
     "support": "Support"
   },
   "metadata": {
-    "title": "BrewPath. Learn coffee, grow a tree.",
+    "title": "BrewPath — learn coffee, grow a tree",
     "titleTemplate": "%s · BrewPath",
-    "description": "Learn about beans, roasting, grinding and brewing in short lessons. Each completed lesson helps your tree grow. A perfect score earns a collectible Coffee Card.",
+    "description": "Short lessons in the craft of coffee, from beans to brew. Every lesson you finish helps your tree grow. A perfect score earns a Coffee Card.",
     "cardTitle": "{card}",
     "cardDescription": "A Coffee Card from BrewPath.",
     "notFound": "Page not found"
