@@ -21,9 +21,15 @@ _Avoid_: daily activity allowance (the app's name), in site copy
 that lesson with a perfect score. Each module also awards one card, its
 Module Reward. Example: _The Coffee Cherry_.
 
+**Coffee Challenge** — a short real-world task with coffee, such as brewing one
+coffee at two ratios and comparing the cups. A module is complete only when its
+challenges are done. A challenge done within its time window counts as
+complete. If time runs out, it can be started again.
+_Avoid_: brew challenge
+
 **Module Reward** — the Coffee Card a whole module awards, earned when every
-lesson in the module has a perfect score. Its title can contain "Field Guide",
-e.g. _Beans Field Guide_.
+lesson in the module has a perfect score and its Coffee Challenges are
+complete. Its title can contain "Field Guide", e.g. _Beans Field Guide_.
 _Avoid_: Field Guide, as the name for the kind of card
 
 **Card collection** — the app screen listing every Coffee Card a learner has

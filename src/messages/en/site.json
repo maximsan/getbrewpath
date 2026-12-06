@@ -64,7 +64,7 @@
       },
       "step3": {
         "title": "Keep the card",
-        "body": "Get every answer right to earn a Coffee Card. Earn every lesson card in a module to receive its Module Reward.",
+        "body": "Get every answer right to earn a Coffee Card. Coffee Challenges are short tasks you try with real coffee. Earn every lesson card in a module and complete its Coffee Challenges to receive its Module Reward.",
         "alt": "Coffee Card collection"
       }
     }
@@ -184,7 +184,7 @@
       },
       "q2": {
         "q": "Do I need any equipment?",
-        "a": "No. The lessons explain what happens to coffee. The optional brew challenges use whatever is already in your kitchen."
+        "a": "Just basic brewing gear. The lessons explain what happens to coffee. To complete a module, you also do its Coffee Challenges with real coffee."
       },
       "q3": {
         "q": "Is there an Android version?",
@@ -196,7 +196,7 @@
       },
       "q5": {
         "q": "What exactly is a Coffee Card?",
-        "a": "A Coffee Card is a collectible you earn with a perfect lesson score. Each card has an illustration, a fact and details about what you learned. Earn every lesson card in a module to get its Module Reward. You can share earned cards with a link."
+        "a": "A Coffee Card is a collectible you earn with a perfect lesson score. Each card has an illustration, a fact and details about what you learned. Earn every lesson card in a module and complete its Coffee Challenges to get its Module Reward. You can share earned cards with a link."
       }
     },
     "more": "Something else?",
@@ -221,7 +221,7 @@
     "shared": "Shared from BrewPath",
     "earned": "A friend earned <em>{card}</em>.",
     "lessonBody": "Get every answer right in <strong>{lesson}</strong> to earn this Coffee Card. This lesson is number {lessonNumber} in the {module} module.",
-    "moduleRewardBody": "Earn every lesson card in the <strong>{module}</strong> module to receive this Module Reward. It joins the Coffee Cards in your collection.",
+    "moduleRewardBody": "Earn every lesson card in the <strong>{module}</strong> module and complete its Coffee Challenges to receive this Module Reward. It joins the Coffee Cards in your collection.",
     "defaultBadge": "Coffee card",
     "open": "Open BrewPath",
     "comingSoon": "Coming soon to iPhone",
@@ -235,7 +235,7 @@
       },
       "cards": {
         "title": "{cards} cards to keep",
-        "body": "A perfect lesson score earns a Coffee Card. Earn every lesson card in a module to get its Module Reward."
+        "body": "A perfect lesson score earns a Coffee Card. Earn every lesson card in a module and complete its Coffee Challenges to get its Module Reward."
       },
       "tree": {
         "title": "A tree that grows",
