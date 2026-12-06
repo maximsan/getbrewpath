@@ -5,7 +5,7 @@ the app's meaning; the app's own glossary is `GLOSSARY.md` in the
 [brewpath repo](https://github.com/maximsan/brewpath).
 
 **Foundations** — the paid course: every module past the free lessons, the
-full dictionary, unlimited saved terms and the Studio.
+full dictionary, unlimited saved terms and visual guides, and the Studio.
 _Avoid_: Plus, BrewPath Plus, Premium
 
 **Free lessons** — the lessons at the start of Beans that anyone can take
