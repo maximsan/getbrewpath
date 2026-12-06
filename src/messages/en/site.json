@@ -910,7 +910,7 @@
       }
     },
     "websitePrivacy": {
-      "title": "Website Privacy Notice",
+      "title": "Website Privacy",
       "dated": "Last updated: {date}",
       "intro": {
         "p1": "This notice explains what happens to your information when you visit getbrewpath.com."
@@ -920,7 +920,7 @@
           "h": "Who runs this website",
           "blocks": {
             "b1": {
-              "p": "getbrewpath.com is run by Maksim Shchutski, a sole proprietor registered in Poland (\"we\", \"us\"). Email: {email}."
+              "p": "getbrewpath.com is run by Maksim Shchutski, a sole proprietor registered in Poland (\"we\", \"us\"). Email: <emailLink>{email}</emailLink>."
             }
           }
         },
@@ -995,7 +995,7 @@
               "p": "Depending on where you live, privacy laws may give you rights over your personal data. You may ask what we hold about you, have it corrected or deleted, or complain to a data protection authority."
             },
             "b2": {
-              "p": "The website holds no personal data about visitors. The only personal data we may hold is an email exchange you started. To use your rights, write to {email}."
+              "p": "The website holds no personal data about visitors. The only personal data we may hold is an email exchange you started. To use your rights, <websiteOperator>email the website operator</websiteOperator>."
             }
           }
         },
@@ -1004,19 +1004,6 @@
           "blocks": {
             "b1": {
               "p": "We update this notice when the website changes how it handles information. The date at the top shows the latest version."
-            }
-          }
-        },
-        "s10": {
-          "h": "Contact",
-          "blocks": {
-            "b1": {
-              "lines": {
-                "l1": "Maksim Shchutski",
-                "l2": "Sole proprietor, Poland",
-                "l3": "Website: getbrewpath.com",
-                "l4": "Email: {email}"
-              }
             }
           }
         }

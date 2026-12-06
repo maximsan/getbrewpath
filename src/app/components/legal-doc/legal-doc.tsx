@@ -35,16 +35,19 @@ export async function LegalDoc({ doc }: { doc: LegalPageName }) {
   const values = { email: source.email, phone: PHONE };
   /** The text at `key` inside this document. The key is built at run time, so TypeScript cannot check it. */
   const text = (key: string) => translate(`${doc}.${key}` as TextKey, values);
-  /**
-   * Like `text`, for the section blocks: there a `<policy>` tag becomes a link to the app's
-   * Privacy Policy. The website privacy page uses it. Titles and headings take no tags.
-   */
+  /** Resolve links in section copy. Titles and headings use plain text. */
+  const anchor = (sectionId: string) => `doc-${sectionId}`;
   const richText = (key: string) =>
     translate.rich(`${doc}.${key}` as TextKey, {
       ...values,
+      emailLink: (chunks) => (
+        <a href={mailtoHref(source.email)} translate="no">
+          {chunks}
+        </a>
+      ),
+      websiteOperator: (chunks) => <a href={`#${anchor('s1')}`}>{chunks}</a>,
       policy: (chunks) => <Link href={PAGE_ROUTES.privacy}>{chunks}</Link>,
     });
-  const anchor = (sectionId: string) => `doc-${sectionId}`;
   const date = format.dateTime(new Date(source.date), LEGAL_DOC_DATE_FORMAT);
 
   return (
@@ -95,23 +98,34 @@ export async function LegalDoc({ doc }: { doc: LegalPageName }) {
         <div className="max-w-[68ch] min-w-0">
           {sections.map((section, index) => (
             <div key={section.id} id={anchor(section.id)} className="scroll-mt-22.5 pb-10">
-              <div className="ff-mono mb-2 text-[11px] tracking-[.14em] text-accent uppercase">
-                {format.number(index + 1, TWO_DIGITS)}
+              <div className="mb-3.5 flex items-baseline gap-3">
+                <span
+                  aria-hidden="true"
+                  className="ff-mono w-[2.4ch] shrink-0 text-[11px] tracking-[.14em] text-accent"
+                >
+                  {format.number(index + 1, TWO_DIGITS)}
+                </span>
+                <h2 className="ff-display m-0 min-w-0 text-[26px] leading-[1.15] font-normal tracking-[-0.015em]">
+                  {text(section.headingKey)}
+                </h2>
               </div>
-              <h2 className="ff-display m-0 mb-3.5 text-[26px] leading-[1.15] font-normal tracking-[-0.015em]">
-                {text(section.headingKey)}
-              </h2>
               {section.blocks.map((block) => (
                 <SectionBlock key={block.id} block={block} text={richText} />
               ))}
             </div>
           ))}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6">
-            <span className="ff-ui text-sm text-ink-mute">{translate('questions')}</span>
-            <a href={mailtoHref(source.email)} translate="no" className="ff-ui text-sm font-medium">
-              {source.email}
-            </a>
-          </div>
+          {doc !== 'websitePrivacy' && (
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6">
+              <span className="ff-ui text-sm text-ink-mute">{translate('questions')}</span>
+              <a
+                href={mailtoHref(source.email)}
+                translate="no"
+                className="ff-ui text-sm font-medium"
+              >
+                {source.email}
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </section>
