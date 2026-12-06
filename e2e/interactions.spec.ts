@@ -344,9 +344,12 @@ test('website privacy lists one email address and links to it from Your rights',
   const main = page.getByRole('main');
   const contact = main.locator('#doc-s1');
 
-  await expect(main.getByRole('link', { name: EMAIL_HI, exact: true })).toHaveCount(1);
+  expect((await main.innerText()).split(EMAIL_HI)).toHaveLength(2);
   await expect(contact.getByRole('link', { name: EMAIL_HI })).toHaveAttribute('href', MAILTO_HI);
-  await main.getByRole('link', { name: 'contact details above' }).click();
+  await main
+    .locator('#doc-s8')
+    .getByRole('link', { name: 'website operator’s contact details' })
+    .click();
   await expect(page).toHaveURL(/#doc-s1$/);
 });
 
