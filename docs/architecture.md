@@ -16,9 +16,11 @@ BrewPath app: card links, `/card/<id>`, on `getbrewpath.com` and on
 `open.getbrewpath.com`. Every other address stays on the site.
 
 "Open in the app" on a card page links to `open.getbrewpath.com`, because iOS
-ignores a link tapped on a page of the same domain. That domain serves only
-the Apple link file and redirects everything else, as `next.config.ts`
-describes. See `src/domains/site/site.ts`.
+ignores a link tapped on a page of the same domain. The Apple link file is
+served without a redirect. Card links that the app does not open lead to a
+coming-soon page before launch and to the App Store after launch; other paths
+redirect to the main site, except public files served before the redirect
+rules. See `next.config.ts` and `src/domains/site/site-config.ts`.
 
 ## Hosting
 
