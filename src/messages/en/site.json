@@ -55,12 +55,12 @@
       "step1": {
         "title": "Guess first",
         "body": "Every lesson opens with a question. Take a guess before you see the answer. Finding out why makes the answer stick.",
-        "alt": "First guess card"
+        "alt": "First guess step"
       },
       "step2": {
-        "title": "Find out, one card at a time",
-        "body": "Short cards, one idea each. Complete a sentence, put steps in order, or match a taste to its cause.",
-        "alt": "Complete the sentence card"
+        "title": "Find out, one step at a time",
+        "body": "Each step teaches one idea. Complete a sentence, sort a list, or match a taste to its cause.",
+        "alt": "Complete the sentence step"
       },
       "step3": {
         "title": "Keep the card",
@@ -103,7 +103,7 @@
     "get": "Get BrewPath",
     "again": "Play again",
     "restart": "Restart",
-    "progress": "Card {cardNumber} of {total}. Tap an answer on the phone",
+    "progress": "Step {cardNumber} of {total}. Tap an answer on the phone",
     "card0": {
       "prompt": "How many seeds sit inside a typical coffee cherry?",
       "choices": {
@@ -196,7 +196,7 @@
       },
       "q5": {
         "q": "What exactly is a Coffee Card?",
-        "a": "A Coffee Card is a collectible you earn with a perfect lesson score. Each card has an illustration, a fact and details about what you learned. Earn every lesson card in a module and complete its Coffee Challenges to get its Module Reward. You can share earned cards with a link."
+        "a": "A Coffee Card is a collectible you earn with a perfect lesson score. Each card has an illustration, a fact and details about what you learned. You can share earned cards with a link."
       }
     },
     "more": "Something else?",
@@ -221,7 +221,7 @@
     "shared": "Shared from BrewPath",
     "earned": "A friend earned <em>{card}</em>.",
     "lessonBody": "Get every answer right in <strong>{lesson}</strong> to earn this Coffee Card. This lesson is number {lessonNumber} in the {module} module.",
-    "moduleRewardBody": "Earn every lesson card in the <strong>{module}</strong> module and complete its Coffee Challenges to receive this Module Reward. Each challenge is a short task you try with real coffee.",
+    "moduleRewardBody": "Earn all Coffee Cards in the <strong>{module}</strong> module and complete its Coffee Challenges to get this Module Reward. Each challenge is a short task you try with real coffee.",
     "defaultBadge": "Coffee card",
     "open": "Open BrewPath",
     "comingSoon": "Coming soon to iPhone",
@@ -230,7 +230,7 @@
     "pitch": {
       "lessons": {
         "title": "{lessons} short lessons",
-        "body": "From beans to brew, one idea per card."
+        "body": "From beans to brew, one idea per step."
       },
       "cards": {
         "title": "{cards} cards to keep",
