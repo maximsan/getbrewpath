@@ -957,7 +957,7 @@
               "p": "The script stores nothing in your browser. Cloudflare drops your IP address at the data centre nearest to you. We see totals only: how many people opened a page, from which countries, in which browsers."
             },
             "b4": {
-              "p": "Cloudflare keeps the counted visits for six months. After seven days it keeps only a sample of them."
+              "p": "Cloudflare makes the previous six months of visit data available to us. It keeps unsampled data for seven days, then aggregates it for longer-term storage."
             }
           }
         },
@@ -1041,7 +1041,7 @@
   "metadata": {
     "title": "BrewPath — learn coffee, grow a tree",
     "titleTemplate": "%s · BrewPath",
-    "description": "Short lessons in the craft of coffee, from beans to brew. Every lesson you finish helps your tree grow. A perfect score earns a Coffee Card.",
+    "description": "Short lessons in the craft of coffee, from beans to brew. Each lesson helps your tree grow the first time you finish it. A perfect score earns a Coffee Card.",
     "cardTitle": "{card}",
     "cardDescription": "A Coffee Card from BrewPath.",
     "notFound": "Page not found"
