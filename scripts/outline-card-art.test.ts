@@ -9,35 +9,47 @@ glyphPath.moveTo(0, 0);
 glyphPath.lineTo(300, 500);
 glyphPath.lineTo(600, 0);
 glyphPath.close();
-const font = new Font({
-  familyName: 'Test',
-  styleName: 'Regular',
-  unitsPerEm: 1000,
-  ascender: 800,
-  descender: -200,
-  glyphs: [
-    new Glyph({ name: '.notdef', advanceWidth: 600, path: new Path() }),
-    new Glyph({ name: 'A', unicode: 65, advanceWidth: 600, path: glyphPath }),
-  ],
-});
+const makeFont = () =>
+  new Font({
+    familyName: 'Test',
+    styleName: 'Regular',
+    unitsPerEm: 1000,
+    ascender: 800,
+    descender: -200,
+    glyphs: [
+      new Glyph({ name: '.notdef', advanceWidth: 600, path: new Path() }),
+      new Glyph({ name: 'A', unicode: 65, advanceWidth: 600, path: glyphPath }),
+    ],
+  });
+
+const font = makeFont();
 
 font.kerningPairs = {};
 const svg =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="40" font-family="IBM Plex Mono" font-size="10" text-anchor="middle" fill="#112233">AA</text></svg>';
 
 describe('standalone illustration typography', () => {
-  it('outlines both upright and italic Fraunces from the app font files', () => {
-    const requested: string[] = [];
-    const fonts = artFontsFrom((path) => {
-      requested.push(path);
+  it('maps upright and italic Fraunces files to the corresponding styles', () => {
+    const italicFont = makeFont();
 
-      return font;
+    italicFont.kerningPairs = {};
+    const sourceFonts: Record<string, Font> = {
+      'assets/fonts/IBMPlexMono-Medium.ttf': font,
+      'assets/fonts/Fraunces-Variable.ttf': font,
+      'assets/fonts/Fraunces-Italic-Variable.ttf': italicFont,
+    };
+    const fonts = artFontsFrom((path) => {
+      if (!sourceFonts[path]) {
+        throw new Error(`Unexpected font path: ${path}`);
+      }
+
+      return sourceFonts[path];
     });
     const upright = svg.replace('IBM Plex Mono', 'Fraunces');
     const italic = upright.replace('font-size=', 'font-style="italic" font-size=');
 
-    expect(requested).toContain('assets/fonts/Fraunces-Variable.ttf');
-    expect(requested).toContain('assets/fonts/Fraunces-Italic-Variable.ttf');
+    expect(fonts.Fraunces).toBe(font);
+    expect(fonts['Fraunces:italic']).toBe(italicFont);
     expect(outlineCardArt(upright, fonts)).not.toContain('<text');
     expect(outlineCardArt(italic, fonts)).not.toContain('<text');
   });

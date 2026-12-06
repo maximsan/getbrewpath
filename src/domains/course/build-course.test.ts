@@ -81,7 +81,7 @@ describe('buildCourse', () => {
     });
   });
 
-  it('assigns the module reward to its Coffee Card', () => {
+  it('includes module details on its Module Reward', () => {
     expect(buildCourse(banks).cards[2]).toEqual({
       id: 'cM1',
       kind: 'fieldGuideBeans',
