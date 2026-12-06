@@ -180,7 +180,7 @@
     "items": {
       "q1": {
         "q": "Is BrewPath free?",
-        "a": "The first {freeLessons, plural, one {lesson} =2 {two lessons} =3 {three lessons} other {# lessons}} and their practice games are free. You can complete up to {freeDailyActivities, plural, one {one} =2 {two} =3 {three} other {#}} lessons or games a day. Foundations unlocks the rest of the course. See the available plans and prices in the app."
+        "a": "The first {freeLessons, plural, one {lesson} =2 {two lessons} =3 {three lessons} other {# lessons}} and their practice games are free. You can complete up to {freeDailyActivities, plural, one {one} =2 {two} =3 {three} other {#}} learning or practice activities a day, such as a lesson, game or flashcard review. Foundations unlocks the rest of the course. See the available plans and prices in the app."
       },
       "q2": {
         "q": "Do I need any equipment?",

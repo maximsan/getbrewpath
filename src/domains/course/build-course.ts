@@ -88,7 +88,7 @@ const moduleRewardCardSchema = z.object({ ...cardBase, source: z.literal('module
 export const courseSchema = z.object({
   modules: z.array(courseModuleSchema),
   cards: z.array(z.discriminatedUnion('source', [lessonCardSchema, moduleRewardCardSchema])),
-  /** How many lessons, replays or practice games a day the app allows without Foundations. */
+  /** How many learning or practice activities a day the app allows without Foundations. */
   freeDailyActivities: z.number().int().positive(),
 });
 
