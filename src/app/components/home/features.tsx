@@ -11,7 +11,7 @@ const SHOT_FEATURES = [
   { key: 'dictionary', screen: 'term', Icon: CardsIcon },
 ] as const satisfies readonly { key: string; screen: ScreenId; Icon: ComponentType }[];
 
-/** The cards sit two to a row; each row reveals left card first, then right. */
+/** Alternates the reveal delay between the first and second card. */
 const revealDelay = (index: number) => (index % 2) + 1;
 
 export async function Features() {

@@ -12,7 +12,7 @@ export interface AnswerFeedbackProps {
   text: string;
 }
 
-/** The verdict under an answered card: Roasty reacting, a mono label, then the explanation. */
+/** The verdict under an answered step: Roasty reacting, a mono label, then the explanation. */
 export function AnswerFeedback({ correct, text }: AnswerFeedbackProps) {
   const translate = useTranslations('lesson');
 

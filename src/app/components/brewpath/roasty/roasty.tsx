@@ -14,7 +14,7 @@ export type RoastyRoast = 'light' | 'medium' | 'dark' | 'espresso';
 
 /** His width in each place he appears. */
 const ROASTY_WIDTH_CLASSES = {
-  /** Beside a lesson card's verdict: 72px. */
+  /** Beside a lesson step's verdict: 72px. */
   small: 'w-18',
   /** On the not-found page: 170px. */
   medium: 'w-42.5',
