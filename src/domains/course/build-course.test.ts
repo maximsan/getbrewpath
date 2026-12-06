@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { buildCourse } from './build-course';
 
-/** Real entries from the app's generated lessons, modules and collectibles files. */
+/** Example entries based on the app's generated content, with shortened metadata. */
 const coffeeCherry = {
   title: 'The Coffee Cherry',
   summary: 'The fruit of the coffee plant. Two seeds inside each one.',
@@ -81,7 +81,7 @@ describe('buildCourse', () => {
     });
   });
 
-  it('gives a field guide its module reward', () => {
+  it('assigns the module reward to its Coffee Card', () => {
     expect(buildCourse(banks).cards[2]).toEqual({
       id: 'cM1',
       kind: 'fieldGuideBeans',
