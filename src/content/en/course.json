@@ -201,7 +201,7 @@
         "meta": [
           [
             "READS",
-            "Origin · variety · process"
+            "Origin, variety, process"
           ],
           [
             "FORECASTS",
@@ -229,15 +229,15 @@
         "meta": [
           [
             "LIGHT",
-            "Bright · acidic"
+            "Bright, acidic"
           ],
           [
             "MEDIUM",
-            "Balanced · sweet"
+            "Some fruit, some roast"
           ],
           [
             "DARK",
-            "Bitter · bold"
+            "Bitter, bold"
           ]
         ]
       },
@@ -313,11 +313,11 @@
         "meta": [
           [
             "FINER",
-            "More surface · faster"
+            "More surface, faster"
           ],
           [
             "COARSER",
-            "Less surface · slower"
+            "Less surface, slower"
           ],
           [
             "SET BY",
@@ -341,11 +341,11 @@
         "meta": [
           [
             "BURR",
-            "Even · dial-able"
+            "Even, dial-able"
           ],
           [
             "BLADE",
-            "Uneven · muddy"
+            "Uneven, muddy"
           ],
           [
             "BUY",
@@ -373,11 +373,11 @@
           ],
           [
             "FINER",
-            "Faster · stronger"
+            "Faster, stronger"
           ],
           [
             "COARSER",
-            "Slower · lighter"
+            "Slower, lighter"
           ]
         ]
       },
@@ -537,7 +537,7 @@
           ],
           [
             "MECHANISM",
-            "Cooler · slower"
+            "Cooler, slower"
           ]
         ]
       },
@@ -609,7 +609,7 @@
         "meta": [
           [
             "ANCESTORS",
-            "Typica · Bourbon"
+            "Typica, Bourbon"
           ],
           [
             "PRIZED",
@@ -661,7 +661,7 @@
           ],
           [
             "DIALS",
-            "Time · oxygen"
+            "Time, oxygen"
           ]
         ]
       },
@@ -681,7 +681,7 @@
         "meta": [
           [
             "METHODS",
-            "Solvent · water · CO₂"
+            "Solvent, water, CO₂"
           ],
           [
             "REMOVED",
@@ -705,11 +705,11 @@
         "meta": [
           [
             "BUILDS",
-            "Aroma · colour"
+            "Aroma, colour"
           ],
           [
             "TRADES",
-            "Acidity for body"
+            "Acidity for roast"
           ]
         ]
       },
@@ -749,7 +749,7 @@
       "reward": {
         "title": "Caffeine",
         "summary": "How much is really in the cup in front of you.",
-        "fact": "A single espresso carries less caffeine than a mug of drip — concentration is not dose.",
+        "fact": "A single espresso carries less caffeine than a mug of drip. Concentration is not dose.",
         "meta": [
           [
             "ESPRESSO",
@@ -825,7 +825,7 @@
         "meta": [
           [
             "PAY FOR",
-            "Burrs · alignment"
+            "Burrs, alignment"
           ],
           [
             "IGNORE",
@@ -877,11 +877,11 @@
         "meta": [
           [
             "PAPER",
-            "Clean · light"
+            "Clean, light"
           ],
           [
             "METAL",
-            "Heavy · oily"
+            "Heavy, oily"
           ]
         ]
       },
