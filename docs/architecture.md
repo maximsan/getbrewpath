@@ -31,5 +31,5 @@ the same path on `getbrewpath.com`: Cloudflare dashboard → getbrewpath.com →
 Rules → Redirect Rules.
 
 Security configuration and reporting are in [SECURITY.md](SECURITY.md). The
-[security and Coffee Card review](docs/security-and-card-review.md) records the
+[security and Coffee Card review](security-and-card-review.md) records the
 implementation evidence, audit limits and remaining publication/launch checks.
