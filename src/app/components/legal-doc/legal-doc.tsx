@@ -35,8 +35,8 @@ export async function LegalDoc({ doc }: { doc: LegalPageName }) {
   const values = { email: source.email, phone: PHONE };
   /** The text at `key` inside this document. The key is built at run time, so TypeScript cannot check it. */
   const text = (key: string) => translate(`${doc}.${key}` as TextKey, values);
-  /** Resolve links in section copy. Titles and headings use plain text. */
   const anchor = (sectionId: string) => `doc-${sectionId}`;
+  /** Resolve links in section copy. Titles and headings use plain text. */
   const richText = (key: string) =>
     translate.rich(`${doc}.${key}` as TextKey, {
       ...values,
@@ -114,18 +114,6 @@ export async function LegalDoc({ doc }: { doc: LegalPageName }) {
               ))}
             </div>
           ))}
-          {doc !== 'websitePrivacy' && (
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6">
-              <span className="ff-ui text-sm text-ink-mute">{translate('questions')}</span>
-              <a
-                href={mailtoHref(source.email)}
-                translate="no"
-                className="ff-ui text-sm font-medium"
-              >
-                {source.email}
-              </a>
-            </div>
-          )}
         </div>
       </div>
     </section>
