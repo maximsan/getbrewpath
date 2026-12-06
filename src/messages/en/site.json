@@ -944,7 +944,7 @@
           "h": "Visit counting",
           "blocks": {
             "b1": {
-              "p": "We count visits with Cloudflare Web Analytics, a service of Cloudflare, Inc. A small script on every page sends Cloudflare:"
+              "p": "We count visits with Cloudflare Web Analytics, a service of Cloudflare, Inc. The website loads a small script that sends Cloudflare:"
             },
             "b2": {
               "list": {
