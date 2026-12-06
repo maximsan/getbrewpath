@@ -1,7 +1,7 @@
 import { Font, Glyph, Path } from 'opentype.js';
 import { describe, expect, it } from 'vitest';
 
-import { outlineCardArt } from './outline-card-art';
+import { artFontsFrom, outlineCardArt } from './outline-card-art';
 
 const glyphPath = new Path();
 
@@ -26,6 +26,22 @@ const svg =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="40" font-family="IBM Plex Mono" font-size="10" text-anchor="middle" fill="#112233">AA</text></svg>';
 
 describe('standalone illustration typography', () => {
+  it('outlines both upright and italic Fraunces from the app font files', () => {
+    const requested: string[] = [];
+    const fonts = artFontsFrom((path) => {
+      requested.push(path);
+
+      return font;
+    });
+    const upright = svg.replace('IBM Plex Mono', 'Fraunces');
+    const italic = upright.replace('font-size=', 'font-style="italic" font-size=');
+
+    expect(requested).toContain('assets/fonts/Fraunces-Variable.ttf');
+    expect(requested).toContain('assets/fonts/Fraunces-Italic-Variable.ttf');
+    expect(outlineCardArt(upright, fonts)).not.toContain('<text');
+    expect(outlineCardArt(italic, fonts)).not.toContain('<text');
+  });
+
   it('converts actual font glyphs to anchored paths, retaining baseline and paint', () => {
     const outlined = outlineCardArt(svg, { 'IBM Plex Mono': font });
 
