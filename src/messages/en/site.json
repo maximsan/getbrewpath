@@ -25,7 +25,7 @@
     "shotLesson": "A BrewPath lesson asking for a first guess"
   },
   "modules": {
-    "meta": "{modules, plural, =5 {Five modules} other {# modules}}. {lessons} lessons, {minutes} min each.",
+    "meta": "{modules, plural, =5 {Five modules} other {# modules}}. {lessons} lessons.",
     "items": {
       "m1": {
         "title": "Beans",
@@ -203,7 +203,7 @@
     "write": "Write to <link>{email}</link>."
   },
   "cta": {
-    "title": "Your first lesson takes three minutes.",
+    "title": "Your first lesson takes about three minutes.",
     "body": "Free to start, offline, no account. Roasty is already waiting.",
     "download": "Download on the App Store"
   },
