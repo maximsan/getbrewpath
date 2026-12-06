@@ -81,7 +81,7 @@ const lessonCardSchema = z.object({
   lessonNumber: z.number().int().positive(),
 });
 
-/** A Module Reward, earned by finishing a whole module. */
+/** A Module Reward, the Coffee Card associated with a module. */
 const moduleRewardCardSchema = z.object({ ...cardBase, source: z.literal('module') });
 
 /** The course summary this site ships in `src/content/<language>/course.json`. */
