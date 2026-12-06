@@ -40,7 +40,6 @@ export const courseCounts = (course: Course) => ({
   lessons: course.modules.reduce((sum, module) => sum + module.lessonCount, 0),
   freeLessons: course.modules.reduce((sum, module) => sum + module.freeLessonCount, 0),
   cards: course.cards.length,
-  moduleRewards: course.cards.filter((card) => card.source === 'module').length,
 });
 
 /** Lesson one's card, which the home page demo awards. */

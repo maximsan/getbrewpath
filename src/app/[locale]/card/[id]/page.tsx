@@ -126,15 +126,10 @@ export default async function CardPage({ params }: CardPageProps) {
           </div>
         ))}
       </div>
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-        <div className="ff-ui text-[15px] whitespace-pre-line text-ink-mute">
-          {translate.rich('curious', {
-            link: (chunks) => <Link href={PAGE_ROUTES.home}>{chunks}</Link>,
-          })}
-        </div>
-        <div className="ff-mono text-[11px] tracking-widest text-ink-mute uppercase">
-          {translate('count', { cards: counts.cards, moduleRewards: counts.moduleRewards })}
-        </div>
+      <div className="ff-ui mt-10 text-[15px] whitespace-pre-line text-ink-mute">
+        {translate.rich('curious', {
+          link: (chunks) => <Link href={PAGE_ROUTES.home}>{chunks}</Link>,
+        })}
       </div>
     </section>
   );

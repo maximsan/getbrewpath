@@ -221,13 +221,12 @@
     "shared": "Shared from BrewPath",
     "earned": "A friend earned <em>{card}</em>.",
     "lessonBody": "Get every answer right in <strong>{lesson}</strong> to earn this Coffee Card. This lesson is number {lessonNumber} in the {module} module.",
-    "moduleRewardBody": "Earn every lesson card in the <strong>{module}</strong> module and complete its Coffee Challenges to receive this Module Reward. It joins the Coffee Cards in your collection.",
+    "moduleRewardBody": "Earn every lesson card in the <strong>{module}</strong> module and complete its Coffee Challenges to receive this Module Reward. Each challenge is a short task you try with real coffee.",
     "defaultBadge": "Coffee card",
     "open": "Open BrewPath",
     "comingSoon": "Coming soon to iPhone",
     "availableOnIPhone": "Available on iPhone",
     "curious": "Curious what the whole thing is?\n<link>See BrewPath</link>",
-    "count": "{cards} cards, {moduleRewards} of them Module Rewards",
     "pitch": {
       "lessons": {
         "title": "{lessons} short lessons",
@@ -235,7 +234,7 @@
       },
       "cards": {
         "title": "{cards} cards to keep",
-        "body": "A perfect lesson score earns a Coffee Card. Earn every lesson card in a module and complete its Coffee Challenges to get its Module Reward."
+        "body": "One Coffee Card for each lesson, and one more for each module."
       },
       "tree": {
         "title": "A tree that grows",
