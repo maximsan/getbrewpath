@@ -35,7 +35,7 @@ export async function ModulesStrip({ course }: { course: Course }) {
     <>
       <p
         data-reveal
-        className="ff-mono mt-[clamp(80px,10vw,128px)] mb-0 text-center text-[13px] leading-normal tracking-[.12em] text-ink-mute uppercase"
+        className="ff-mono mt-[clamp(80px,10vw,128px)] mb-0 text-center text-[13px] leading-normal tracking-[.12em] text-balance text-ink-mute uppercase"
       >
         {translate('meta', {
           modules: counts.modules,
@@ -68,8 +68,8 @@ export async function ModulesStrip({ course }: { course: Course }) {
                 <h3 className="ff-display m-0 text-[26px] leading-[1.05] font-normal tracking-[-0.015em] wrap-anywhere">
                   {translate(`items.${key}.title`)}
                 </h3>
-                <p className="ff-ui mt-1.5 mb-0 text-[13px] leading-[1.45] text-ink-mute">
-                  {translate(`items.${key}.desc`)}
+                <p className="ff-ui mt-1.5 mb-0 text-[13px] leading-[1.45] text-pretty text-ink-mute">
+                  {translate(`items.${key}.description`)}
                 </p>
               </div>
             </div>

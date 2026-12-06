@@ -1,14 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 
-import { LinkButton } from '@components/link-button/link-button';
+import { AppDownloadLink } from '@components/link-button/link-button';
 import { Section } from '@components/section/section';
-import { APP_STORE_URL } from '@domains/site/site';
 
 export async function FinalCta() {
   const translate = await getTranslations('cta');
 
   return (
-    <Section>
+    <Section className="pt-[clamp(40px,6vw,72px)]">
       <div
         data-mood="dark-roast"
         data-reveal
@@ -19,13 +18,13 @@ export async function FinalCta() {
           <h2 className="ff-display m-0 text-[clamp(32px,4.4vw,56px)] leading-[1.02] font-normal tracking-tight text-balance">
             {translate('title')}
           </h2>
-          <p className="ff-ui mx-auto mt-4.5 mb-0 max-w-[44ch] text-base leading-[1.6] text-ink-mute">
+          <p className="ff-ui mx-auto mt-4.5 mb-0 max-w-[44ch] text-base leading-[1.6] text-balance text-ink-mute">
             {translate('body')}
           </p>
         </div>
-        <LinkButton href={APP_STORE_URL} tone="accent" size="hero" className="relative">
+        <AppDownloadLink tone="accent" size="hero" hideBeforeLaunch className="relative">
           {translate('download')}
-        </LinkButton>
+        </AppDownloadLink>
       </div>
     </Section>
   );

@@ -1,9 +1,8 @@
-import { getFormatter, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 import { PhoneShot } from '@components/phone-shot/phone-shot';
 import { Section, SectionHeading } from '@components/section/section';
 import type { ScreenId } from '@domains/site/screens';
-import { TWO_DIGITS } from '@shared/format/number';
 
 const STEPS = [
   { key: 'step1', screen: 'lesson' },
@@ -13,7 +12,6 @@ const STEPS = [
 
 export async function HowItWorks() {
   const translate = await getTranslations('how');
-  const format = await getFormatter();
 
   return (
     <Section id="how">
@@ -36,9 +34,6 @@ export async function HowItWorks() {
               />
             </div>
             <div>
-              <div className="ff-mono mb-2.5 text-[11px] tracking-[.16em] text-accent uppercase">
-                {translate('step', { n: format.number(index + 1, TWO_DIGITS) })}
-              </div>
               <h3 className="ff-display m-0 text-[26px] leading-[1.1] font-normal tracking-[-0.015em]">
                 {translate(`items.${step.key}.title`)}
               </h3>
