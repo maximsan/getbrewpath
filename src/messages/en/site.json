@@ -58,7 +58,7 @@
         "alt": "First guess card"
       },
       "step2": {
-        "title": "Find out, in three minutes",
+        "title": "Find out, one card at a time",
         "body": "Short cards, one idea each. Complete a sentence, put steps in order, or match a taste to its cause.",
         "alt": "Complete the sentence card"
       },
@@ -112,7 +112,7 @@
         "c3": "Five",
         "c4": "Four"
       },
-      "explain": "Most coffee cherries have two seeds pressed flat against each other. When only one seed grows, it stays rounder. That seed is called a peaberry."
+      "explain": "Most coffee cherries have two seeds with their flat sides facing each other. When only one seed grows, it stays rounder. That seed is called a peaberry."
     },
     "card1": {
       "statement": "Arabica and robusta are two roasts of the same bean",
