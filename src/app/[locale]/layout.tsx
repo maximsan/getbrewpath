@@ -12,7 +12,8 @@ import { SiteHeader } from '@components/site-header/site-header';
 import { WebAnalytics } from '@components/web-analytics/web-analytics';
 import { BRAND_COLORS, BRAND_NAME } from '@domains/site/brand';
 import { PAGE_ROUTES } from '@domains/site/routes';
-import { SITE_URL } from '@domains/site/site';
+import { APP_STORE_LIVE, SITE_URL } from '@domains/site/site';
+import { smartAppBanner } from '@domains/site/smart-app-banner';
 import { pageMetadata } from '@domains/site/page-metadata';
 import { type LocaleParams, localeRouteParams, setPageLocale } from '@i18n/page-locale';
 
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     metadataBase: new URL(SITE_URL),
     title: { default: translate('title'), template: translate('titleTemplate') },
     applicationName: BRAND_NAME,
+    itunes: smartAppBanner(APP_STORE_LIVE),
     twitter: { card: 'summary_large_image' },
   };
 }

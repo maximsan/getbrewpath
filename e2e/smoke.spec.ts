@@ -5,6 +5,7 @@ import { legalPageSource } from '@domains/site/legal-pages';
 import { cardPath, comingSoonPath, LEGAL_PAGES, PAGE_ROUTES } from '@domains/site/routes';
 import {
   APP_LINKS_HOST,
+  APP_STORE_ID,
   APP_STORE_LIVE,
   APP_STORE_URL,
   mailtoHref,
@@ -34,6 +35,32 @@ const UNKNOWN_PATH = '/no-such-path';
 /** No redirect or page matches it, because the language rules match lower case only. */
 const CAPITALISED_LOCALE_PATH = `/${routing.defaultLocale.toUpperCase()}${PAGE_ROUTES.terms}`;
 const APPLE_LINK_FILE_PATH = '/.well-known/apple-app-site-association';
+
+test('Safari app banner follows the launch switch and targets the specific Coffee Card', async ({
+  request,
+}) => {
+  for (const [path, status] of [
+    [PAGE_ROUTES.home, 200],
+    [PAGE_ROUTES.privacy, 200],
+    [CARD_PATH, 200],
+    [CAPITALISED_LOCALE_PATH, 404],
+  ] as const) {
+    const response = await request.get(path);
+    const head = (await response.text()).split('</head>')[0];
+    const tags = head?.match(/<meta name="apple-itunes-app"[^>]*>/g) ?? [];
+
+    expect(response.status()).toBe(status);
+    if (!APP_STORE_LIVE) {
+      expect(tags).toHaveLength(0);
+    } else {
+      const argument = path === CARD_PATH ? `, app-argument=${SITE_URL}${CARD_PATH}` : '';
+
+      expect(tags).toEqual([
+        `<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}${argument}"/>`,
+      ]);
+    }
+  }
+});
 
 test('home page shows the lesson demo phone', async ({ page }) => {
   await openPath(page, PAGE_ROUTES.home);

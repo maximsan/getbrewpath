@@ -12,6 +12,7 @@ import { getCardArtImage } from '@domains/course/card-art';
 import { pageMetadata } from '@domains/site/page-metadata';
 import { cardPath, PAGE_ROUTES } from '@domains/site/routes';
 import { APP_STORE_LIVE, appCardLink } from '@domains/site/site';
+import { smartAppBanner } from '@domains/site/smart-app-banner';
 import { Link } from '@i18n/navigation';
 import { setPageLocale } from '@i18n/page-locale';
 import { cn } from '@shared/styles/cn';
@@ -38,13 +39,16 @@ export async function generateMetadata({ params }: CardPageProps): Promise<Metad
   const description = translate('cardDescription');
   const path = cardPath(card.id);
 
-  return pageMetadata({
-    locale,
-    absoluteTitle: title,
-    description,
-    path,
-    shareImage: `${path}/opengraph-image`,
-  });
+  return {
+    ...pageMetadata({
+      locale,
+      absoluteTitle: title,
+      description,
+      path,
+      shareImage: `${path}/opengraph-image`,
+    }),
+    itunes: smartAppBanner(APP_STORE_LIVE, path),
+  };
 }
 
 const PITCH = [
