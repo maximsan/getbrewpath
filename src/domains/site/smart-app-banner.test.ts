@@ -8,7 +8,7 @@ describe('Safari Smart App Banner', () => {
     expect(smartAppBanner(false, '/card/c1')).toBeUndefined();
   });
 
-  it('offers the app after launch', () => {
+  it('includes the App Store ID after launch', () => {
     expect(smartAppBanner(true)).toEqual({ appId: '6827754824' });
   });
 

@@ -37,17 +37,27 @@ const CAPITALISED_LOCALE_PATH = `/${routing.defaultLocale.toUpperCase()}${PAGE_R
 const APPLE_LINK_FILE_PATH = '/.well-known/apple-app-site-association';
 
 test('Safari app banner follows the launch switch and targets the specific Coffee Card', async ({
+  page,
   request,
 }) => {
   for (const [path, status] of [
     [PAGE_ROUTES.home, 200],
     [PAGE_ROUTES.privacy, 200],
     [CARD_PATH, 200],
+    [UNKNOWN_PATH, 404],
     [CAPITALISED_LOCALE_PATH, 404],
   ] as const) {
     const response = await request.get(path);
-    const head = (await response.text()).split('</head>')[0];
-    const tags = head?.match(/<meta name="apple-itunes-app"[^>]*>/g) ?? [];
+    const tags = await page.evaluate(
+      (html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+
+        return Array.from(doc.head.querySelectorAll('meta[name="apple-itunes-app"]'), (tag) =>
+          tag.getAttribute('content'),
+        );
+      },
+      await response.text(),
+    );
 
     expect(response.status()).toBe(status);
     if (!APP_STORE_LIVE) {
@@ -55,9 +65,7 @@ test('Safari app banner follows the launch switch and targets the specific Coffe
     } else {
       const argument = path === CARD_PATH ? `, app-argument=${SITE_URL}${CARD_PATH}` : '';
 
-      expect(tags).toEqual([
-        `<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}${argument}"/>`,
-      ]);
+      expect(tags).toEqual([`app-id=${APP_STORE_ID}${argument}`]);
     }
   }
 });
