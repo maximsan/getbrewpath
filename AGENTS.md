@@ -28,7 +28,9 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 `README.md` holds the commands, where things live and the how-tos. Terms such as Coffee Card and mood are in `GLOSSARY.md`.
 
+- Install dependencies in each worktree. Don’t share `node_modules` via symlink.
 - Before opening a PR, run the checks CI runs (`.github/workflows/ci.yml`).
+- When asked to open a PR, verify CI has passed and the PR is ready for review before handing it back. Keep it in draft if the user requests one.
 - Run one test file with `pnpm test <path>`, one test with `pnpm test -t "<test name>"`.
 - Import aliases live in `tsconfig.json`. `vitest.config.ts` maps only some of them; add an alias there when a tested module imports it.
 - Product facts come from the app repo; the README's `pnpm sync-cards` line shows where its clone goes. The course content arrives through `pnpm sync-cards`; the design components were ported from `prototype/`, a design export kept as reference and skipped by lint.
