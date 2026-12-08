@@ -138,7 +138,6 @@ for (const perfect of [true, false]) {
 
       for (const [index, answer] of answers.entries()) {
         await expect(next).toBeDisabled();
-        // Choice labels include a decorative answer letter, so match their text suffix.
         const selected = demo.getByRole('button', { name: new RegExp(`${answer}$`) });
 
         await selected.press('Enter');

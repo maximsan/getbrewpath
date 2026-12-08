@@ -14,7 +14,7 @@ export type RoastyRoast = 'light' | 'medium' | 'dark' | 'espresso';
 
 /** His width in each place he appears. */
 const ROASTY_WIDTH_CLASSES = {
-  /** Beside a lesson card's verdict: 72px. */
+  /** Beside a lesson step's verdict: 72px. */
   small: 'w-18',
   /** On the not-found page: 170px. */
   medium: 'w-42.5',
@@ -68,8 +68,8 @@ const BODY_MOTION_CLASSES: Record<RoastyState, string> = {
 };
 
 /**
- * The sprout sways while he is awake and cheerful, stays still while he frowns, and is gone
- * while he sleeps. Scale and opacity both go to 0: at a small scale a stub of stem stays visible.
+ * The sprout sways in most states, stays still while he frowns, and is hidden in the sleep and
+ * awake states. Scale and opacity both go to 0: at a small scale a stub of stem stays visible.
  */
 const SPROUT_MOTION_CLASSES: Record<RoastyState, string> = {
   idle: 'animate-roasty-leaf-sway',

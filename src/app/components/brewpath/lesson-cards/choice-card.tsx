@@ -37,7 +37,7 @@ export function choiceVerdict<T>(value: T, answer: T, picked: T | null): Choice[
 }
 
 interface ChoiceCardProps {
-  /** A ref callback for the title, such as one that moves focus to it when the card appears. */
+  /** A ref callback for the title, such as one that moves focus to it when the step appears. */
   focusTitle?: (heading: HTMLHeadingElement | null) => void;
   /** The question or statement, set in Fraunces at title size. */
   title: string;
@@ -50,7 +50,7 @@ interface ChoiceCardProps {
   onContinue?: () => void;
 }
 
-/** The shared layout of a one-pick card: title, choices, verdict after the pick, and Continue. */
+/** The shared layout of a one-pick step: title, choices, verdict after the pick, and Continue. */
 export function ChoiceCard({
   title,
   titleLeading,
@@ -97,7 +97,7 @@ export function ChoiceCard({
                 choice.verdict === 'correct' && pickedCorrect && 'animate-answer-pop',
               )}
               // Not `disabled`: that would drop keyboard focus from the answer just picked.
-              // The cards ignore a second pick.
+              // The steps ignore a second pick.
               aria-disabled={answered}
               aria-pressed={choice.picked}
               onClick={choice.onSelect}

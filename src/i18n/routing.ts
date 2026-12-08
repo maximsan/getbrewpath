@@ -3,7 +3,7 @@ import { defineRouting } from 'next-intl/routing';
 /**
  * The languages the site is published in. English keeps the bare addresses
  * (`/terms`); every other language is prefixed with its code (`/be/terms`).
- * Adding one: see the README, "Adding a language".
+ * Adding one: see `docs/en18.md`.
  */
 export const routing = defineRouting({
   locales: ['en'],
