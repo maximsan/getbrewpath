@@ -21,7 +21,7 @@ import { overlayTranslation } from '../src/domains/course/overlay-translation';
 import { type Locale, routing } from '../src/i18n/routing';
 import { APP_BRANCH, appClonePath, fetchAppMainFiles } from './app-clone';
 import { artPalette, renderCardArt } from './card-art';
-import { outlineCardArt } from './outline-card-art';
+import { artFontsFrom, outlineCardArt } from './outline-card-art';
 
 /**
  * The app's English content. Each other language has a folder of translated
@@ -80,10 +80,7 @@ const readFont = (path: string) => {
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer,
   );
 };
-const artFonts = {
-  'IBM Plex Mono': readFont('assets/fonts/IBMPlexMono-Medium.ttf'),
-  'Fraunces:italic': readFont('assets/fonts/Fraunces-Italic-Variable.ttf'),
-};
+const artFonts = artFontsFrom(readFont);
 
 for (const locale of routing.locales) {
   const records = (bank: Bank) =>

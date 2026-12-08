@@ -34,6 +34,7 @@ pnpm sync-cards     # refresh course.json and card-art.json from the app's main 
 
 ## Where things live
 
+- `prototype/` — a historical design export kept for visual reference. Its product rules, screenshots and legal copy may be outdated; use the site copy and legal files below. The bundled design-system README refers to source directories that are not included in the export.
 - `src/app/` — routes and their components.
 - `components/brewpath/` holds the app's design-system components, ported from the app prototype.
 - `src/domains/` — product facts: the course and its cards, links, email addresses.

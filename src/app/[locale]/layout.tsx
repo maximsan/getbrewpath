@@ -67,8 +67,8 @@ export default async function LocaleLayout({
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <MoodProvider>
-            {/* Paint above Telegram's webview frame without moving the page.
-                https://github.com/TelegramMessenger/Telegram-iOS/issues/2347 */}
+            {/* Cover the space above the page without moving it. Telegram can still
+                show content behind its controls: https://github.com/maximsan/getbrewpath/issues/69 */}
             <div
               aria-hidden="true"
               data-browser-chrome-cover

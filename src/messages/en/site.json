@@ -17,7 +17,7 @@
   },
   "hero": {
     "title": "Learn coffee.\nGrow a tree.",
-    "body": "Short lessons in the craft of coffee, from beans to brew. Every lesson you finish helps your tree grow. A perfect score earns a Coffee Card.",
+    "body": "Short lessons in the craft of coffee, from beans to brew. Each lesson helps your tree grow the first time you finish it. A perfect score earns a Coffee Card.",
     "download": "Download on the App Store",
     "tryFirst": "Try a lesson first",
     "note": "Free to start. Foundations unlocks the rest, in the app.",
@@ -25,7 +25,7 @@
     "shotLesson": "A BrewPath lesson asking for a first guess"
   },
   "modules": {
-    "meta": "{modules, plural, =5 {Five modules} other {# modules}}. {lessons} lessons, {minutes} min each.",
+    "meta": "{modules, plural, =5 {Five modules} other {# modules}}. {lessons} lessons.",
     "items": {
       "m1": {
         "title": "Beans",
@@ -180,7 +180,7 @@
     "items": {
       "q1": {
         "q": "Is BrewPath free?",
-        "a": "The first {freeLessons, plural, one {lesson} =2 {two lessons} =3 {three lessons} other {# lessons}} and their practice games are free. You can complete up to {freeDailyActivities, plural, one {one} =2 {two} =3 {three} other {#}} lessons or games a day. Foundations unlocks the rest of the course. See the available plans and prices in the app."
+        "a": "The first {freeLessons, plural, one {lesson} =2 {two lessons} =3 {three lessons} other {# lessons}} and their practice games are free. Without Foundations, you can complete up to {freeDailyActivities, plural, one {one} =2 {two} =3 {three} other {#}} learning or practice activities a day, such as a lesson, game or flashcard review. Foundations unlocks the rest of the course."
       },
       "q2": {
         "q": "Do I need any equipment?",
@@ -203,7 +203,7 @@
     "write": "Write to <link>{email}</link>."
   },
   "cta": {
-    "title": "Your first lesson takes three minutes.",
+    "title": "Your first lesson takes about three minutes.",
     "body": "Free to start, offline, no account. Roasty is already waiting.",
     "download": "Download on the App Store"
   },
@@ -944,7 +944,7 @@
           "h": "Visit counting",
           "blocks": {
             "b1": {
-              "p": "We count visits with Cloudflare Web Analytics, a service of Cloudflare, Inc. A small script on every page sends Cloudflare:"
+              "p": "We count visits with Cloudflare Web Analytics, a service of Cloudflare, Inc. The website loads a small script that sends Cloudflare:"
             },
             "b2": {
               "list": {
@@ -957,7 +957,7 @@
               "p": "The script stores nothing in your browser. Cloudflare drops your IP address at the data centre nearest to you. We see totals only: how many people opened a page, from which countries, in which browsers."
             },
             "b4": {
-              "p": "Cloudflare keeps the counted visits for six months. After seven days it keeps only a sample of them."
+              "p": "Cloudflare makes the previous six months of visit data available to us. It keeps unsampled data for seven days, then aggregates it for longer-term storage."
             }
           }
         },
@@ -1041,7 +1041,7 @@
   "metadata": {
     "title": "BrewPath — learn coffee, grow a tree",
     "titleTemplate": "%s · BrewPath",
-    "description": "Short lessons in the craft of coffee, from beans to brew. Every lesson you finish helps your tree grow. A perfect score earns a Coffee Card.",
+    "description": "Short lessons in the craft of coffee, from beans to brew. Each lesson helps your tree grow the first time you finish it. A perfect score earns a Coffee Card.",
     "cardTitle": "{card}",
     "cardDescription": "A Coffee Card from BrewPath.",
     "notFound": "Page not found"

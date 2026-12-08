@@ -19,6 +19,13 @@ const PAINT_ATTRIBUTES = [
   'stroke-dasharray',
 ];
 
+/** The app fonts used by the standalone card illustrations. */
+export const artFontsFrom = (readFont: (path: string) => Font): Record<string, Font> => ({
+  'IBM Plex Mono': readFont('assets/fonts/IBMPlexMono-Medium.ttf'),
+  Fraunces: readFont('assets/fonts/Fraunces-Variable.ttf'),
+  'Fraunces:italic': readFont('assets/fonts/Fraunces-Italic-Variable.ttf'),
+});
+
 /** Outline text with the app's actual font files so standalone SVGs need no browser fonts. */
 export function outlineCardArt(svg: string, fonts: Record<string, Font>) {
   const document = parseDrawing(svg);
