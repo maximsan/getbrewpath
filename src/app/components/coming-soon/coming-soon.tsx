@@ -42,10 +42,11 @@ export async function ComingSoon({ cardId }: ComingSoonProps) {
               em: (words) => <em className="block">{words}</em>,
             })}
           </h1>
-          <p className="ff-ui mt-7 mb-0 max-w-[34ch] text-[17px] leading-[1.6] text-pretty text-ink-mute">
-            {cardId && <>{translate('appDidNotOpen')} </>}
-            {translate('body')}
-          </p>
+          {cardId && (
+            <p className="ff-ui mt-7 mb-0 text-[17px] leading-[1.6] text-ink-mute">
+              {translate('appDidNotOpen')}
+            </p>
+          )}
           <div className="mt-7 flex flex-col items-start gap-5">
             <LinkButton href={sectionHref('demo')} tone="ink" size="lg">
               {translate('tryLesson')}

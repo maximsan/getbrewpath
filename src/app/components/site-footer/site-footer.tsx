@@ -18,8 +18,8 @@ export async function SiteFooter() {
   return (
     <footer className="mt-[clamp(64px,9vw,120px)]">
       <div className="page-width flex flex-col items-center gap-y-6 px-6 pt-9 pb-11 tablet:flex-row tablet:flex-wrap tablet:justify-between tablet:gap-x-10">
-        <div className="flex flex-wrap items-center gap-3 max-tablet:justify-center">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-end gap-3 max-tablet:justify-center">
+          <div className="flex items-end gap-2.5">
             <Image
               src={appIcon}
               alt="app icon"

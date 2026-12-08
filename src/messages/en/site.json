@@ -198,9 +198,7 @@
         "q": "What exactly is a Coffee Card?",
         "a": "A Coffee Card is a collectible you earn with a perfect lesson score. Each card has an illustration, a fact and details about what you learned. You can share earned cards with a link."
       }
-    },
-    "more": "Something else?",
-    "write": "Write to <link>{email}</link>."
+    }
   },
   "cta": {
     "title": "Your first lesson takes about three minutes.",
@@ -212,7 +210,6 @@
     "title": "BrewPath is coming to the App Store",
     "description": "BrewPath is coming to the App Store. Until then, try a coffee lesson on the website.",
     "heading": "BrewPath is coming <em>to the App Store.</em>",
-    "body": "In the meantime, try a coffee lesson right here on the website.",
     "appDidNotOpen": "BrewPath didn’t open.",
     "backToCard": "Back to the Coffee Card",
     "tryLesson": "Try a lesson"
@@ -245,7 +242,6 @@
   "docs": {
     "contents": "Contents",
     "download": "Download as PDF",
-    "questions": "Questions about this document?",
     "terms": {
       "title": "Terms of Use",
       "dated": "Effective date: {date}",
@@ -910,7 +906,7 @@
       }
     },
     "websitePrivacy": {
-      "title": "Website Privacy Notice",
+      "title": "Website Privacy",
       "dated": "Last updated: {date}",
       "intro": {
         "p1": "This notice explains what happens to your information when you visit getbrewpath.com."
@@ -920,15 +916,15 @@
           "h": "Who runs this website",
           "blocks": {
             "b1": {
-              "p": "getbrewpath.com is run by Maksim Shchutski, a sole proprietor registered in Poland (\"we\", \"us\"). Email: {email}."
+              "p": "getbrewpath.com is run by Maksim Shchutski, a sole proprietor registered in Poland (\"we\", \"us\"). Email: <emailLink>{email}</emailLink>."
             }
           }
         },
         "s2": {
-          "h": "What this notice covers",
+          "h": "BrewPath app privacy",
           "blocks": {
             "b1": {
-              "p": "This notice covers the website only. The BrewPath app has its own <policy>Privacy Policy</policy>, which describes what the app does with your information."
+              "p": "The BrewPath app has its own <policy>Privacy Policy</policy>, which describes what the app does with your information."
             }
           }
         },
@@ -995,7 +991,7 @@
               "p": "Depending on where you live, privacy laws may give you rights over your personal data. You may ask what we hold about you, have it corrected or deleted, or complain to a data protection authority."
             },
             "b2": {
-              "p": "The website holds no personal data about visitors. The only personal data we may hold is an email exchange you started. To use your rights, write to {email}."
+              "p": "The website holds no personal data about visitors. The only personal data we may hold is an email exchange you started. For privacy requests, see the <websiteOperator>website operator’s contact details</websiteOperator>."
             }
           }
         },
@@ -1004,19 +1000,6 @@
           "blocks": {
             "b1": {
               "p": "We update this notice when the website changes how it handles information. The date at the top shows the latest version."
-            }
-          }
-        },
-        "s10": {
-          "h": "Contact",
-          "blocks": {
-            "b1": {
-              "lines": {
-                "l1": "Maksim Shchutski",
-                "l2": "Sole proprietor, Poland",
-                "l3": "Website: getbrewpath.com",
-                "l4": "Email: {email}"
-              }
             }
           }
         }
