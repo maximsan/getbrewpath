@@ -30,7 +30,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 - Install dependencies in each worktree. Don’t share `node_modules` via symlink.
 - Before opening a PR, run the checks CI runs (`.github/workflows/ci.yml`).
-- PR handoff is complete when the PR is open, its latest commit has passed all applicable CI checks, and it is ready for review unless the user requested a draft.
+- Open the PR and wait for all applicable CI checks on its latest commit to pass. Mark it ready for review unless the user requested a draft.
 - Run one test file with `pnpm test <path>`, one test with `pnpm test -t "<test name>"`.
 - Import aliases live in `tsconfig.json`. `vitest.config.ts` maps only some of them; add an alias there when a tested module imports it.
 - Product facts come from the app repo; the README's `pnpm sync-cards` line shows where its clone goes. The course content arrives through `pnpm sync-cards`; the design components were ported from `prototype/`, a design export kept as reference and skipped by lint.
