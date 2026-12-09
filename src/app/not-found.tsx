@@ -2,6 +2,7 @@
 
 import NextError from 'next/error';
 
+import { APP_STORE_ID, APP_STORE_LIVE } from '@domains/site/site-config';
 import { routing } from '@i18n/routing';
 
 /**
@@ -12,6 +13,9 @@ import { routing } from '@i18n/routing';
 export default function RootNotFound() {
   return (
     <html lang={routing.defaultLocale}>
+      <head>
+        {APP_STORE_LIVE && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
+      </head>
       <body>
         <NextError statusCode={404} />
       </body>
