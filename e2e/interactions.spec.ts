@@ -6,7 +6,7 @@ import lesson from '@messages/en/lesson.json' with { type: 'json' };
 import reward from '@messages/en/reward.json' with { type: 'json' };
 import { LEGAL_PAGES, PAGE_ROUTES } from '@domains/site/routes';
 import { legalPageSource } from '@domains/site/legal-pages';
-import { MAILTO_HI } from '@domains/site/site';
+import { EMAIL_HI, MAILTO_HI } from '@domains/site/site';
 import { NAV_SECTIONS } from '../src/app/components/site-header/nav-items';
 
 import { expect, test } from './fixtures';
@@ -138,7 +138,6 @@ for (const perfect of [true, false]) {
 
       for (const [index, answer] of answers.entries()) {
         await expect(next).toBeDisabled();
-        // Choice labels include a decorative answer letter, so match their text suffix.
         const selected = demo.getByRole('button', { name: new RegExp(`${answer}$`) });
 
         await selected.press('Enter');
@@ -335,6 +334,22 @@ test('every footer legal link opens the expected document', async ({ page }) => 
     await expect(page).toHaveURL(path);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(site.docs[key].title);
   }
+});
+
+test('website privacy lists one email address and links to it from Your rights', async ({
+  page,
+}) => {
+  await openPath(page, PAGE_ROUTES.websitePrivacy);
+  const main = page.getByRole('main');
+  const contact = main.locator('#doc-s1');
+
+  expect((await main.innerText()).split(EMAIL_HI)).toHaveLength(2);
+  await expect(contact.getByRole('link', { name: EMAIL_HI })).toHaveAttribute('href', MAILTO_HI);
+  await main
+    .locator('#doc-s8')
+    .getByRole('link', { name: 'website operator’s contact details' })
+    .click();
+  await expect(page).toHaveURL(/#doc-s1$/);
 });
 
 for (const doc of LEGAL_PAGES) {

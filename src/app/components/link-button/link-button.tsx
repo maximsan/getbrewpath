@@ -48,7 +48,7 @@ interface AppDownloadLinkProps extends Omit<LinkButtonProps, 'href'> {
 }
 
 /**
- * The App Store download button. Before launch it shows a same-sized
+ * The App Store download button. Before launch it shows a pill-shaped
  * "Coming soon" label unless `hideBeforeLaunch` is set.
  */
 export function AppDownloadLink({

@@ -10,7 +10,6 @@ import {
 } from '@components/icons/icons';
 import type { Course } from '@domains/course/build-course';
 import { courseCounts } from '@domains/course/course';
-import { MINUTES_PER_LESSON } from '@domains/site/site';
 import type { Messages } from '@i18n/messages';
 import { TWO_DIGITS } from '@shared/format/number';
 
@@ -40,7 +39,6 @@ export async function ModulesStrip({ course }: { course: Course }) {
         {translate('meta', {
           modules: counts.modules,
           lessons: counts.lessons,
-          minutes: MINUTES_PER_LESSON,
         })}
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-8">

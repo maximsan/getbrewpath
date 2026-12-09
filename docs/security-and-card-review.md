@@ -1,5 +1,13 @@
 # Security and Coffee Card review — 30 October 2026
 
+This report records the review and delivery state at that time. Its release
+gates, provider settings, dependency findings and approval references below are
+historical snapshots, not current instructions or a current security assessment.
+For subsequent delivery and outstanding work, see the
+[issue map](https://github.com/maximsan/getbrewpath/issues/58) and its linked
+follow-ups. The site's launch behavior has also changed since this review; see
+`src/domains/site/site-config.ts` and the current code.
+
 Implementation and verification for [the approved map](https://github.com/maximsan/getbrewpath/issues/58).
 [PR #66](https://github.com/maximsan/getbrewpath/pull/66) merged as
 `a432bd5935bbc24c2319acd2e2534b2434115861`. Its post-merge source checks and secret

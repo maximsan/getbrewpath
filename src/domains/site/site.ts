@@ -20,8 +20,6 @@ export const MAILTO_HI = mailtoHref(EMAIL_HI);
 
 export const PHONE = '+48 571 033 267';
 
-export const MINUTES_PER_LESSON = 3;
-
 export const COPYRIGHT_YEAR = getYear(new Date()).toString();
 
 export const WEB_ANALYTICS_SITE_ID = '3dae933cda004cb198b689159f1ff8d7';

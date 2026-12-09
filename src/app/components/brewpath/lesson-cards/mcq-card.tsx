@@ -44,7 +44,7 @@ function shuffledIndices(count: number): number[] {
   return order;
 }
 
-/** A multiple-choice card: question, shuffled answers, feedback after one pick, and Continue. */
+/** A multiple-choice step: question, shuffled answers, feedback after one pick, and Continue. */
 export function MCQCard({ card, onContinue, onCorrect, focusTitle }: MCQCardProps) {
   const [picked, setPicked] = useState<number | null>(null);
   const [shuffled] = useState(() => shuffledIndices(card.choices.length));

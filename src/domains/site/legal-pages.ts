@@ -16,7 +16,7 @@ interface LegalPageSource {
  * The website privacy page's date and contact address. The page is the notice's only copy,
  * so it is not in `LEGAL_DOCS`, which lists the pages copied from the app's files.
  */
-const WEBSITE_PRIVACY: LegalPageSource = { file: null, date: '2026-10-23', email: EMAIL_HI };
+const WEBSITE_PRIVACY: LegalPageSource = { file: null, date: '2026-12-06', email: EMAIL_HI };
 
 /** The date, contact address and downloadable PDF of the legal page `page`. */
 export const legalPageSource = (page: LegalPageName): LegalPageSource =>

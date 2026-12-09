@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 
-/** Bean colours from green to dark roast. The bean darkens along this ramp as the learner moves through the cards. */
+/** Bean colours from green to dark roast. The bean darkens along this ramp as the learner moves through the steps. */
 const ROAST_RAMP = ['#9FB088', '#C79A63', '#A2703C', '#7A4526', '#54301C'] as const;
 /** The bean's highlight stroke, the same in both moods. */
 const BEAN_CREASE = '#FBF7EE';
@@ -90,17 +90,17 @@ const padCount = (count: number) => String(count).padStart(COUNTER_DIGITS, '0');
 export interface ProgressTopbarProps {
   /** Called by the close cross. */
   onClose: () => void;
-  /** Zero-based index of the current card. */
+  /** Zero-based index of the current step. */
   cardIndex: number;
-  /** Number of cards. */
+  /** Number of steps. */
   total: number;
-  /** Every card is answered: the meter and counter show total of total. */
+  /** Every step is answered: the meter and counter show total of total. */
   done?: boolean;
   /** Spoken name of the close cross; defaults to "Close". */
   closeLabel?: string;
 }
 
-/** The top bar while playing a lesson's cards: close on the left, the roast-bean meter and a card counter centred. */
+/** The top bar while playing a lesson's steps: close on the left, the roast-bean meter and a step counter centred. */
 export function ProgressTopbar({
   onClose,
   cardIndex,
@@ -109,7 +109,7 @@ export function ProgressTopbar({
   closeLabel,
 }: ProgressTopbarProps) {
   const translate = useTranslations('lesson');
-  /** The card number the counter shows, counting from one. */
+  /** The step number the counter shows, counting from one. */
   const cardNumber = done ? total : cardIndex + 1;
 
   return (

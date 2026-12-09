@@ -38,8 +38,8 @@
  * Source: prototype/_ds/brewpath-4b93ed84-d738-40ba-84a6-59af9b9bb79d/tokens/brewpath-tokens.css.
  */
 :root {
-  /* Offscreen paint area for Telegram's unclipped webview, not page spacing.
-     Matches the device-tested workaround: Telegram-iOS issue #2347. */
+  /* Offscreen paint area, not page spacing. Telegram can still show content behind
+     its controls on the affected device: https://github.com/maximsan/getbrewpath/issues/69 */
   --browser-chrome-cover-height: 200px;
   --bg: #f4efe6;
   --surface: #fbf7ee;
@@ -148,7 +148,7 @@
   --animate-dot-pulse: dot-pulse 1.6s ease-in-out infinite;
   --animate-save-note-in: note-rise 260ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 
-  /* Lesson cards: a right pick pops, a wrong one shakes, then the verdict rises in. */
+  /* Lesson steps: a right pick pops, a wrong one shakes, then the verdict rises in. */
   --animate-answer-pop: answer-pop 320ms cubic-bezier(0.3, 1.4, 0.5, 1);
   --animate-answer-shake: answer-shake 360ms ease-in-out;
   --animate-feedback-rise: feedback-rise 300ms cubic-bezier(0.2, 0.9, 0.3, 1) 160ms both;
@@ -239,7 +239,7 @@
   }
 }
 
-/* ── Lesson cards ── */
+/* ── Lesson steps ── */
 @keyframes answer-pop {
   0% {
     transform: scale(1);

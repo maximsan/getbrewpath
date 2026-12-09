@@ -20,9 +20,9 @@ import { cn } from '@shared/styles/cn';
 
 import { CoffeeBurst } from './coffee-burst';
 
-/** The three cards of the demo, in order. */
+/** The three steps of the demo, in order. */
 const CARD_COUNT = 3;
-/** The step after the last card: Roasty's "Lesson complete" screen. */
+/** The screen after the last step: Roasty's "Lesson complete" screen. */
 const CELEBRATION_STEP = CARD_COUNT;
 /** The step after the celebration: the lesson result. */
 const RESULT_STEP = CARD_COUNT + 1;
@@ -44,7 +44,7 @@ export function LessonDemo({ reward }: LessonDemoProps) {
   const translateReward = useTranslations('reward');
   const [step, setStep] = useState(0);
   const [score, setScore] = useState(0);
-  /** A new run number remounts the cards, so a replay starts with unanswered cards. */
+  /** A new run number remounts the steps, so a replay starts with unanswered steps. */
   const [run, setRun] = useState(0);
   const [cardOpen, setCardOpen] = useState(false);
   const [hasOpenedCard, setHasOpenedCard] = useState(false);
