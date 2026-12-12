@@ -464,3 +464,12 @@ test('Terms sidebar follows fragments, history and scrolling without moving the 
   await expect(current).toHaveAttribute('href', '#doc-s1');
   await expect(page).toHaveURL('/terms#doc-s20');
 });
+
+test('existing contents bookmarks reach the navigation at both sizes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [393, 1280]) {
+    await page.setViewportSize({ width, height: 720 });
+    await openPath(page, '/terms#doc-contents');
+    await expect(page.locator('#doc-contents:target')).toBeInViewport();
+  }
+});

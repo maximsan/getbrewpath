@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@shared/styles/cn';
 import { collapsibleContents } from './legal-doc-outline';
 
-const READING_LINE = 90;
-
 interface ContentsProps {
   label: string;
   items: { id: string; title: string }[];
@@ -27,13 +25,16 @@ export function LegalContents({ label, items }: ContentsProps) {
 
         return;
       }
-      // The page reserves 80px above fragment targets and sections add 10px.
+      // Match the browser's fragment position, allowing for subpixel rounding.
+      const padding = getComputedStyle(document.documentElement).scrollPaddingTop;
+      const margin = sections[0] ? getComputedStyle(sections[0]).scrollMarginTop : '0';
+      const readingLine = parseFloat(padding) + parseFloat(margin) + 1;
       const atEnd =
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
       const index = atEnd
         ? sections.length - 1
         : sections.findLastIndex(
-            (section) => section && section.getBoundingClientRect().top <= READING_LINE + 1,
+            (section) => section && section.getBoundingClientRect().top <= readingLine,
           );
 
       setActive(Math.max(0, index));
@@ -76,6 +77,7 @@ export function LegalContents({ label, items }: ContentsProps) {
 
   return (
     <nav
+      id="doc-contents"
       aria-label={label}
       className="flex min-w-0 flex-col gap-3 min-[980px]:sticky min-[980px]:top-22 min-[980px]:max-h-[calc(100dvh-6.5rem)]"
     >
