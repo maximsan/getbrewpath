@@ -14,6 +14,7 @@ import { type LocaleParams, setPageLocale } from '@i18n/page-locale';
 import { TWO_DIGITS } from '@shared/format/number';
 import { cn } from '@shared/styles/cn';
 
+import { LegalContents } from './legal-contents';
 import { legalDocOutline, type OutlineBlock } from './legal-doc-outline';
 
 const paragraphClass = 'ff-ui mt-0 mb-3.5 text-base leading-[1.7] text-pretty text-ink';
@@ -51,10 +52,10 @@ export async function LegalDoc({ doc }: { doc: LegalPageName }) {
   const date = format.dateTime(new Date(source.date), LEGAL_DOC_DATE_FORMAT);
 
   return (
-    <section className="mx-auto max-w-3xl px-6 pt-[clamp(40px,6vw,72px)] min-[980px]:max-w-250">
+    <section className="mx-auto max-w-[calc(68ch+3rem)] px-6 pt-[clamp(40px,6vw,72px)] min-[980px]:max-w-[calc(68ch+260px+6.5rem)]">
       <div className="max-w-180">
         <h1 className={pageTitleClass}>{translate(`${doc}.title`)}</h1>
-        <div className="ff-mono mt-5 text-[11px] tracking-widest text-ink-mute uppercase">
+        <div className="ff-mono mt-5 text-xs font-medium tracking-widest text-ink-mute uppercase">
           {translate(`${doc}.dated`, { date })}
         </div>
         <div className="mt-5.5 space-y-3.5">
@@ -75,37 +76,25 @@ export async function LegalDoc({ doc }: { doc: LegalPageName }) {
           </a>
         )}
       </div>
-      <div className="mt-14 grid items-start gap-12 min-[980px]:grid-cols-[220px_minmax(0,1fr)]">
-        <nav
-          aria-labelledby="doc-contents"
-          className="flex flex-col gap-0.5 min-[980px]:sticky min-[980px]:top-22"
-        >
-          <div id="doc-contents" className="smallcaps mb-2.5">
-            {translate('contents')}
-          </div>
-          <div className="flex flex-wrap gap-2 min-[980px]:flex-col min-[980px]:gap-0.5">
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${anchor(section.id)}`}
-                className="ff-ui block rounded-full border border-rule px-3.5 py-2 text-sm leading-[1.3] text-ink-mute min-[980px]:rounded-none min-[980px]:border-0 min-[980px]:border-s min-[980px]:py-1.75 min-[980px]:pe-0"
-              >
-                {text(section.headingKey)}
-              </a>
-            ))}
-          </div>
-        </nav>
+      <div className="mt-12 grid items-start gap-12 min-[980px]:grid-cols-[260px_minmax(0,1fr)] min-[980px]:gap-14">
+        <LegalContents
+          label={translate('contents')}
+          items={sections.map((section) => ({
+            id: anchor(section.id),
+            title: text(section.headingKey),
+          }))}
+        />
         <div className="max-w-[68ch] min-w-0">
           {sections.map((section, index) => (
-            <div key={section.id} id={anchor(section.id)} className="scroll-mt-22.5 pb-10">
-              <div className="mb-3.5 flex items-baseline gap-3">
+            <div key={section.id} id={anchor(section.id)} className="scroll-mt-2.5 pb-8">
+              <div className="mb-4 flex items-baseline gap-3">
                 <span
                   aria-hidden="true"
-                  className="ff-mono w-[2.4ch] shrink-0 text-[11px] tracking-[.14em] text-accent"
+                  className="ff-mono shrink-0 text-lg font-medium tracking-[.08em] text-accent"
                 >
                   {format.number(index + 1, TWO_DIGITS)}
                 </span>
-                <h2 className="ff-display m-0 min-w-0 text-[26px] leading-[1.15] font-normal tracking-[-0.015em]">
+                <h2 className="ff-display m-0 min-w-0 text-[26px] leading-[1.15] font-normal tracking-[-0.015em] min-[980px]:text-[28px]">
                   {text(section.headingKey)}
                 </h2>
               </div>
@@ -126,7 +115,7 @@ function SectionBlock({ block, text }: { block: OutlineBlock; text: (key: string
   switch (block.kind) {
     case 'h':
       return (
-        <h3 className="ff-ui mt-6 mb-2.5 text-base font-semibold text-ink">{texts[0]?.text}</h3>
+        <h3 className="ff-ui mt-6 mb-2.5 text-[17px] font-semibold text-ink">{texts[0]?.text}</h3>
       );
     case 'list':
       return (

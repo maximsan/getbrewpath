@@ -62,3 +62,9 @@ function outlineBlock(path: string, id: string, block: object): OutlineBlock {
   }
   throw new Error(`${path} must hold exactly one of ${BLOCK_KINDS.join(', ')}`);
 }
+
+const MAX_VISIBLE_SECTIONS = 10;
+
+export function collapsibleContents(sectionCount: number) {
+  return sectionCount > MAX_VISIBLE_SECTIONS;
+}

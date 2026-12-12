@@ -404,3 +404,63 @@ test('phone menu legal links close the menu and support links use email', async 
     await expect(page.getByRole('main')).toHaveJSProperty('inert', false);
   }
 });
+
+test('legal contents keep short lists visible and disclose long lists on narrow screens', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 393, height: 844 });
+  const nav = page.getByRole('navigation', { name: site.docs.contents });
+  const toggle = nav.getByRole('button');
+  const links = nav.getByRole('link');
+
+  await openPath(page, '/privacy/website');
+  await expect(toggle).toHaveCount(0);
+  await expect(links).toHaveCount(9);
+  for (const path of ['/privacy', '/terms']) {
+    await openPath(page, path);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(links).toHaveCount(0);
+    await toggle.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(links.first()).toBeFocused();
+    await links.nth(1).click();
+    await expect(page).toHaveURL(path + '#doc-s2');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#doc-s2 h2')).toBeInViewport({ ratio: 1 });
+    await toggle.press('Space');
+    await expect(links).toHaveCount(0);
+  }
+  await page.setViewportSize({ width: 980, height: 720 });
+  await expect(toggle).toHaveCount(0);
+  await expect(links).toHaveCount(20);
+  await page.setViewportSize({ width: 979, height: 720 });
+  await expect(links).toHaveCount(0);
+});
+
+test('Terms sidebar follows fragments, history and scrolling without moving the article', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await openPath(page, '/terms#doc-s10');
+  const nav = page.getByRole('navigation', { name: site.docs.contents });
+  const current = nav.locator('[aria-current="location"]');
+
+  await expect(current).toHaveAttribute('href', '#doc-s10');
+  const last = nav.getByRole('link').last();
+  const top = await page.evaluate(() => scrollY);
+
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => scrollY)).toBe(top);
+  await last.click();
+  await expect(current).toHaveAttribute('href', '#doc-s20');
+  await page.goBack();
+  await expect(current).toHaveAttribute('href', '#doc-s10');
+  await page.goForward();
+  await expect(current).toHaveAttribute('href', '#doc-s20');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(current).toHaveAttribute('href', '#doc-s1');
+  await expect(page).toHaveURL('/terms#doc-s20');
+});

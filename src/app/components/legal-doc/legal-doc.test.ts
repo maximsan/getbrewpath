@@ -7,7 +7,7 @@ import { createFormatter, createTranslator } from 'next-intl';
 import { extractText, getDocumentProxy } from 'unpdf';
 import { describe, expect, it } from 'vitest';
 
-import { legalDocOutline } from './legal-doc-outline';
+import { collapsibleContents, legalDocOutline } from './legal-doc-outline';
 
 /** The header and footer printed on every page of the files, e.g. "Terms of Use | Effective October 20, 2026 | 1". */
 const FILE_HEADERS_AND_FOOTERS = [
@@ -93,4 +93,9 @@ describe.each([
       expect(text).toContain(inFile);
     }
   });
+});
+
+it('keeps ten links visible and offers a disclosure from eleven on small screens', () => {
+  expect(collapsibleContents(10)).toBe(false);
+  expect(collapsibleContents(11)).toBe(true);
 });
