@@ -467,9 +467,12 @@ test('Terms sidebar follows fragments, history and scrolling without moving the 
 
 test('existing contents bookmarks reach the navigation at both sizes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [393, 1280]) {
+  for (const [width, path] of [
+    [393, '/terms'],
+    [1280, '/privacy'],
+  ] as const) {
     await page.setViewportSize({ width, height: 720 });
-    await openPath(page, '/terms#doc-contents');
+    await openPath(page, path + '#doc-contents');
     await expect(page.locator('#doc-contents:target')).toBeInViewport();
   }
 });
