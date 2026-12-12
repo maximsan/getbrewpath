@@ -1,9 +1,11 @@
+import { APP_STORE_LIVE } from '@domains/site/site';
 import site from '@messages/en/site.json' with { type: 'json' };
 
 import { expect, test } from './fixtures';
 import { openPath } from './helpers';
 
 const CARD_IDS = ['c1', 'c-m2l5', 'cM2'];
+const PRIMARY_ACTION = APP_STORE_LIVE ? site.card.open : site.availability.tryLesson;
 const TEXT_SCALE = 2;
 
 test.use({ viewport: { width: 320, height: 900 }, reducedMotion: 'reduce' });
@@ -91,7 +93,48 @@ test('skip navigation transfers keyboard focus into each Coffee Card', async ({ 
     await expect(page.getByRole('main')).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(
-      page.getByRole('main').getByRole('link', { name: site.card.open, exact: true }),
+      page.getByRole('main').getByRole('link', {
+        name: PRIMARY_ACTION,
+        exact: true,
+      }),
     ).toBeFocused();
+    if (!APP_STORE_LIVE) {
+      await page.keyboard.press('Tab');
+      await expect(
+        page.getByRole('main').getByRole('link', { name: site.card.open, exact: true }),
+      ).toBeFocused();
+    }
+  }
+});
+
+test('shared card shows its heading and actions on the first screen', async ({ page }) => {
+  await openPath(page, '/card/c-m2l1');
+  const main = page.getByRole('main');
+
+  await page.evaluate(() => document.fonts.ready);
+  const heading = main.getByRole('heading', { level: 1 });
+
+  await page.setViewportSize({ width: 320, height: 568 });
+  await expect(heading).toBeInViewport();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  await expect(
+    main.getByRole('link', {
+      name: PRIMARY_ACTION,
+      exact: true,
+    }),
+  ).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 393, height: 852 });
+  await expect(
+    main.getByText(APP_STORE_LIVE ? site.card.availableOnIPhone : site.card.comingSoon),
+  ).toBeInViewport({ ratio: 1 });
+  await expect(main.getByRole('link', { name: site.card.open })).toBeInViewport({ ratio: 1 });
+  if (!APP_STORE_LIVE) {
+    const lesson = main.getByRole('link', { name: site.availability.tryLesson });
+
+    await expect(lesson).toBeInViewport({ ratio: 1 });
+    await lesson.click();
+    await expect(page).toHaveURL(/\/#demo$/);
+    await expect(page.locator('#demo')).toBeInViewport();
   }
 });
