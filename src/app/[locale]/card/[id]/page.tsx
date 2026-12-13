@@ -7,6 +7,7 @@ import { RewardCard } from '@components/brewpath/reward-card/reward-card';
 import { CardsIcon, LeafIcon, RouteIcon } from '@components/icons/icons';
 import { LinkButton } from '@components/link-button/link-button';
 import { monoNoteClass } from '@components/section/section';
+import { sectionHref } from '@components/site-header/nav-items';
 import { cardRouteParams, courseCounts, findCard, getCourse } from '@domains/course/course';
 import { getCardArtImage } from '@domains/course/card-art';
 import { pageMetadata } from '@domains/site/page-metadata';
@@ -69,7 +70,8 @@ export default async function CardPage({ params }: CardPageProps) {
   const counts = courseCounts(course);
   const illustration = await getCardArtImage(locale, card.kind, 'dark-roast');
   const translate = await getTranslations('card');
-
+  const availability = await getTranslations('availability');
+  const appLink = appCardLink(card.id);
   const strong = (chunks: ReactNode) => <strong className="font-medium text-ink">{chunks}</strong>;
   const body =
     card.source === 'lesson'
@@ -82,14 +84,14 @@ export default async function CardPage({ params }: CardPageProps) {
       : translate.rich('moduleRewardBody', { module: card.moduleTitle, strong });
 
   return (
-    <section className="page-width px-6 pt-[clamp(32px,5vw,64px)]">
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-10">
+    <section className="page-width px-6 pt-6 lg:pt-[clamp(32px,5vw,64px)]">
+      <div className="grid items-center gap-6 md:grid-cols-2 md:gap-8 lg:gap-10 [@media(max-height:480px)]:items-start">
         <div
           data-mood="dark-roast"
-          className="relative flex min-h-115 items-center justify-center overflow-hidden rounded-[28px] border border-rule bg-surface px-6 py-[clamp(32px,5vw,64px)]"
+          className="relative flex min-h-88 items-center justify-center overflow-hidden rounded-[28px] border border-rule bg-surface px-4 py-5 lg:min-h-108 lg:px-6 lg:py-9"
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,color-mix(in_oklab,var(--accent)_16%,transparent),transparent_65%)]" />
-          <div className="relative w-full max-w-[320px]">
+          <div className="relative w-full max-w-[320px] wrap-anywhere [&_img]:brightness-125">
             <RewardCard reward={card.reward} illustration={illustration} preview />
           </div>
         </div>
@@ -103,19 +105,42 @@ export default async function CardPage({ params }: CardPageProps) {
           <p className="ff-ui mt-5 mb-0 max-w-[46ch] text-base leading-[1.6] text-pretty text-ink-mute">
             {body}
           </p>
-          <LinkButton href={appCardLink(card.id)} tone="ink" size="xl" className="mt-7.5 min-w-42">
-            {translate('open')}
-          </LinkButton>
-          <div className={cn(monoNoteClass, 'mt-4.5')}>
-            {translate(APP_STORE_LIVE ? 'availableOnIPhone' : 'comingSoon')}
+          <div className="mt-6 flex flex-col items-center gap-2 tablet:w-48 tablet:max-w-full">
+            <LinkButton
+              href={APP_STORE_LIVE ? appLink : sectionHref('demo')}
+              tone="ink"
+              size="xl"
+              className="w-full max-tablet:min-h-13"
+            >
+              {APP_STORE_LIVE ? translate('open') : availability('tryLesson')}
+            </LinkButton>
+            {!APP_STORE_LIVE && (
+              <Link
+                href={appLink}
+                className="ff-ui inline-flex min-h-10 items-center text-center font-medium underline underline-offset-4"
+              >
+                {translate('open')}
+              </Link>
+            )}
+            <div className={cn(monoNoteClass, 'text-center text-xs')}>
+              {translate(APP_STORE_LIVE ? 'availableOnIPhone' : 'comingSoon')}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="mt-[clamp(56px,8vw,96px)] grid gap-8 tablet:grid-cols-3">
+      <div className="mt-12 grid gap-7 md:mt-16 md:grid-cols-3 lg:mt-18">
         {PITCH.map(({ key, Icon }) => (
-          <div key={key} className="flex flex-col gap-3">
-            <span className="inline-flex text-accent">
+          <div
+            key={key}
+            className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 md:flex md:flex-col md:items-start md:gap-3"
+          >
+            <span
+              className={cn(
+                'inline-flex size-7 items-center justify-center text-accent',
+                key !== 'lessons' && '[&>svg]:scale-115',
+              )}
+            >
               <Icon />
             </span>
             <h2 className="ff-display m-0 text-[22px] leading-[1.1] font-normal tracking-[-0.01em]">
@@ -124,7 +149,7 @@ export default async function CardPage({ params }: CardPageProps) {
                 cards: counts.cards,
               })}
             </h2>
-            <p className="ff-ui m-0 text-sm leading-[1.55] text-pretty text-ink-mute">
+            <p className="ff-ui col-start-2 m-0 text-[15px] leading-[1.55] text-pretty text-ink-mute">
               {translate(`pitch.${key}.body`)}
             </p>
           </div>
@@ -132,7 +157,11 @@ export default async function CardPage({ params }: CardPageProps) {
       </div>
       <div className="ff-ui mt-10 text-[15px] whitespace-pre-line text-ink-mute">
         {translate.rich('curious', {
-          link: (chunks) => <Link href={PAGE_ROUTES.home}>{chunks}</Link>,
+          link: (chunks) => (
+            <Link href={PAGE_ROUTES.home} className="font-medium underline underline-offset-4">
+              {chunks}
+            </Link>
+          ),
         })}
       </div>
     </section>
