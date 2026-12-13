@@ -52,7 +52,7 @@ export async function LegalDoc({ doc }: { doc: LegalPageName }) {
   const date = format.dateTime(new Date(source.date), LEGAL_DOC_DATE_FORMAT);
 
   return (
-    <section className="mx-auto max-w-[calc(68ch+3rem)] px-6 pt-[clamp(40px,6vw,72px)] min-[980px]:max-w-[calc(68ch+260px+6.5rem)]">
+    <section className="mx-auto max-w-[calc(68ch+3rem)] px-6 pt-[clamp(40px,6vw,72px)] wrap-anywhere min-[980px]:max-w-[calc(68ch+260px+6.5rem)]">
       <div className="max-w-180">
         <h1 className={pageTitleClass}>{translate(`${doc}.title`)}</h1>
         <div className="ff-mono mt-5 text-xs font-medium tracking-widest text-ink-mute uppercase">

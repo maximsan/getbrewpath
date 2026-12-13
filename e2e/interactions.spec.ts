@@ -409,7 +409,7 @@ test('legal contents keep short lists visible and disclose long lists on narrow 
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 393, height: 844 });
+  await page.setViewportSize({ width: 320, height: 844 });
   const nav = page.getByRole('navigation', { name: site.docs.contents });
   const toggle = nav.getByRole('button');
   const links = nav.getByRole('link');
@@ -424,6 +424,7 @@ test('legal contents keep short lists visible and disclose long lists on narrow 
     await toggle.press('Enter');
     await page.keyboard.press('Tab');
     await expect(links.first()).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await links.nth(1).click();
     await expect(page).toHaveURL(path + '#doc-s2');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
@@ -438,7 +439,7 @@ test('legal contents keep short lists visible and disclose long lists on narrow 
   await expect(links).toHaveCount(0);
 });
 
-test('Terms sidebar follows fragments, history and scrolling without moving the article', async ({
+test('Terms sidebar scrolls independently and tracks the current section through navigation and scrolling', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -475,4 +476,22 @@ test('existing contents bookmarks reach the navigation at both sizes', async ({ 
     await openPath(page, path + '#doc-contents');
     await expect(page.locator('#doc-contents:target')).toBeInViewport();
   }
+});
+
+test('Terms keeps keyboard focus visible while the article scrolls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 480 });
+  await openPath(page, '/terms#doc-s1');
+  const nav = page.getByRole('navigation', { name: site.docs.contents });
+  const first = nav.getByRole('link').first();
+  const current = nav.locator('[aria-current="location"]');
+
+  await expect(current).toHaveAttribute('href', '#doc-s1');
+  await first.focus();
+  await page.locator('#doc-s15').evaluate((section) => section.scrollIntoView());
+  await expect(current).toHaveAttribute('href', '#doc-s15');
+  await expect(first).toBeFocused();
+  await expect(first).toBeInViewport({ ratio: 1 });
+  await first.blur();
+  await expect(current).toBeInViewport({ ratio: 1 });
 });

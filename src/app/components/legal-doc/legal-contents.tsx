@@ -13,6 +13,7 @@ export function LegalContents({ label, items }: ContentsProps) {
   const collapsible = collapsibleContents(items.length);
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState(-1);
+  const [listFocused, setListFocused] = useState(false);
   const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,7 +54,7 @@ export function LegalContents({ label, items }: ContentsProps) {
     const box = list.current;
     const link = box?.children[active];
 
-    if (!box || !link) {
+    if (!box || !link || listFocused) {
       return;
     }
 
@@ -73,7 +74,7 @@ export function LegalContents({ label, items }: ContentsProps) {
     observer.observe(box);
 
     return () => observer.disconnect();
-  }, [active]);
+  }, [active, listFocused]);
 
   return (
     <nav
@@ -82,7 +83,10 @@ export function LegalContents({ label, items }: ContentsProps) {
       className="flex min-w-0 flex-col gap-3 min-[980px]:sticky min-[980px]:top-22 min-[980px]:max-h-[calc(100dvh-6.5rem)]"
     >
       <div
-        className={cn('smallcaps text-xs font-semibold', collapsible && 'hidden min-[980px]:block')}
+        className={cn(
+          'smallcaps text-xs font-semibold',
+          collapsible && 'hidden min-[980px]:block noscript:block',
+        )}
       >
         {label}
       </div>
@@ -92,7 +96,7 @@ export function LegalContents({ label, items }: ContentsProps) {
           aria-expanded={expanded}
           aria-controls="doc-links"
           onClick={() => setExpanded(!expanded)}
-          className="smallcaps flex cursor-pointer items-center justify-between rounded-xl border border-rule px-4 py-3 text-xs font-semibold min-[980px]:hidden"
+          className="smallcaps flex cursor-pointer items-center justify-between rounded-xl border border-rule px-4 py-3 text-xs font-semibold min-[980px]:hidden noscript:hidden"
         >
           {label}
           <span
@@ -104,9 +108,11 @@ export function LegalContents({ label, items }: ContentsProps) {
       <div
         ref={list}
         id="doc-links"
+        onFocus={() => setListFocused(true)}
+        onBlur={() => setListFocused(false)}
         className={cn(
           'flex-wrap gap-2 min-[980px]:flex min-[980px]:flex-col min-[980px]:flex-nowrap min-[980px]:gap-0.5 min-[980px]:overflow-y-auto',
-          collapsible && !expanded ? 'hidden' : 'flex',
+          collapsible && !expanded ? 'hidden noscript:flex' : 'flex',
         )}
       >
         {items.map(({ id, title }, index) => (
@@ -114,7 +120,7 @@ export function LegalContents({ label, items }: ContentsProps) {
             key={id}
             href={'#' + id}
             aria-current={active === index ? 'location' : undefined}
-            className="ff-ui block shrink-0 rounded-full border border-rule px-3.5 py-2 text-sm leading-[1.3] wrap-anywhere text-ink-mute min-[980px]:rounded-none min-[980px]:border-0 min-[980px]:border-s-2 min-[980px]:py-1.75 min-[980px]:pe-0 min-[980px]:text-[15px] min-[980px]:focus-visible:-outline-offset-2 min-[980px]:aria-[current=location]:border-accent min-[980px]:aria-[current=location]:font-semibold min-[980px]:aria-[current=location]:text-ink"
+            className="ff-ui block max-w-full shrink-0 rounded-full border border-rule px-3.5 py-2 text-sm leading-[1.3] text-ink-mute min-[980px]:rounded-none min-[980px]:border-0 min-[980px]:border-s-2 min-[980px]:py-1.75 min-[980px]:pe-0 min-[980px]:text-[15px] min-[980px]:focus-visible:-outline-offset-2 min-[980px]:aria-[current=location]:border-accent min-[980px]:aria-[current=location]:font-semibold min-[980px]:aria-[current=location]:text-ink"
           >
             {title}
           </a>
