@@ -70,7 +70,6 @@ export default async function CardPage({ params }: CardPageProps) {
   const counts = courseCounts(course);
   const illustration = await getCardArtImage(locale, card.kind, 'dark-roast');
   const translate = await getTranslations('card');
-
   const availability = await getTranslations('availability');
   const appLink = appCardLink(card.id);
   const strong = (chunks: ReactNode) => <strong className="font-medium text-ink">{chunks}</strong>;
@@ -92,7 +91,7 @@ export default async function CardPage({ params }: CardPageProps) {
           className="relative flex min-h-88 items-center justify-center overflow-hidden rounded-[28px] border border-rule bg-surface px-4 py-5 lg:min-h-108 lg:px-6 lg:py-9"
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,color-mix(in_oklab,var(--accent)_16%,transparent),transparent_65%)]" />
-          <div className="relative w-full max-w-[320px] [&_img]:brightness-125">
+          <div className="relative w-full max-w-[320px] wrap-anywhere [&_img]:brightness-125">
             <RewardCard reward={card.reward} illustration={illustration} preview />
           </div>
         </div>

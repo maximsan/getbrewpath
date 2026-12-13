@@ -77,6 +77,20 @@ for (const cardId of CARD_IDS) {
       );
 
       expect(clipped).toEqual([]);
+
+      const preview = page.getByRole('main').locator('[data-mood="dark-roast"]');
+      const badgeRight = await preview.locator('.smallcaps').evaluate((badge) => {
+        const text = document.createRange();
+
+        text.selectNodeContents(badge);
+
+        return text.getBoundingClientRect().right;
+      });
+      const stampLeft = await preview
+        .locator('svg')
+        .evaluate((stamp) => stamp.getBoundingClientRect().left);
+
+      expect(badgeRight).toBeLessThanOrEqual(stampLeft);
     });
   }
 }
@@ -107,7 +121,9 @@ test('skip navigation transfers keyboard focus into each Coffee Card', async ({ 
   }
 });
 
-test('shared card shows its heading and actions on the first screen', async ({ page }) => {
+test('The Drying Bed heading starts in view at 320px and its actions fit at 393px', async ({
+  page,
+}) => {
   await openPath(page, '/card/c-m2l1');
   const main = page.getByRole('main');
 
